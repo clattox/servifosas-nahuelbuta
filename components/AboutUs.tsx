@@ -83,7 +83,7 @@ export default function AboutUs() {
             <span className="font-mono text-xs tracking-widest text-forest-light">
               QUIÉNES SOMOS
             </span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl mt-3 leading-tight">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl mt-3 leading-tight text-balance">
               Más de 10 años de trabajo sanitario en la Provincia de Arauco
             </h2>
             <p className="font-body text-paper/80 mt-5 leading-relaxed">

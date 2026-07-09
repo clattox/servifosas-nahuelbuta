@@ -107,7 +107,7 @@ export default function TrustBadge() {
               <span className="font-mono text-xs tracking-widest text-forest">
                 RESPALDO FORMAL
               </span>
-              <h2 className="font-display font-bold text-3xl sm:text-4xl mt-3 text-ink max-w-xl leading-tight">
+              <h2 className="font-display font-bold text-3xl sm:text-4xl mt-3 text-ink max-w-xl leading-tight text-balance">
                 Operamos con permisos formales y contrato vigente con ESSBIO
               </h2>
               <p className="font-body text-concrete mt-5 max-w-xl leading-relaxed">

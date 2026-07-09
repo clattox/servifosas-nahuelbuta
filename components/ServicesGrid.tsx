@@ -75,7 +75,7 @@ export default function ServicesGrid() {
       <div className="mx-auto max-w-6xl relative">
         <RevealOnScroll>
           <span className="font-mono text-xs tracking-widest text-forest">NUESTROS SERVICIOS</span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl mt-3 max-w-2xl text-ink">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl mt-3 max-w-2xl text-ink text-balance">
             Tres pilares que cubren todo el ciclo sanitario
           </h2>
         </RevealOnScroll>

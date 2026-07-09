@@ -63,7 +63,7 @@ export default function Experience() {
       <div className="mx-auto max-w-6xl relative">
         <RevealOnScroll>
           <span className="font-mono text-xs tracking-widest text-forest">TRAYECTORIA</span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl mt-3 max-w-xl text-ink leading-tight">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl mt-3 max-w-xl text-ink leading-tight text-balance">
             Experiencia en el sector público y privado
           </h2>
         </RevealOnScroll>

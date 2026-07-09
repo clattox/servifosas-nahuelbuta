@@ -70,7 +70,7 @@ export default function FleetAndEquipment() {
           <span className="font-mono text-xs tracking-widest text-forest">
             CAPACIDAD TÉCNICA
           </span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl mt-3 max-w-xl text-ink leading-tight">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl mt-3 max-w-xl text-ink leading-tight text-balance">
             Flota propia, dimensionada para cada faena
           </h2>
           <p className="font-body text-concrete mt-5 leading-relaxed max-w-xl">

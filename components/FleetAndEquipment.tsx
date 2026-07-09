@@ -77,7 +77,8 @@ export default function FleetAndEquipment() {
           </p>
         </RevealOnScroll>
 
-        <div className="mt-16 grid sm:grid-cols-2 gap-8">
+        {/* 1 columna en mobile, 2 en desktop */}
+        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
           {FLEET.map((f, i) => (
             <RevealOnScroll key={f.model}>
               <div
@@ -94,7 +95,7 @@ export default function FleetAndEquipment() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-paper/60 to-transparent" />
                 </div>
-                <div className="p-8">
+                <div className="p-6 sm:p-8">
                   <div className="w-12 h-12 bg-petrol/5 rounded-sm flex items-center justify-center group-hover:bg-petrol/10 transition-colors duration-300">
                     <Gauge className="text-petrol group-hover:scale-110 transition-transform duration-300" size={24} strokeWidth={1.6} />
                   </div>
@@ -111,7 +112,7 @@ export default function FleetAndEquipment() {
 
         {/* Tarjeta de flota en expansión */}
         <RevealOnScroll>
-          <div className="mt-8 bg-paper border border-dashed border-amber/40 rounded-sm p-8 text-center hover:border-amber/60 transition-colors duration-300">
+          <div className="mt-6 sm:mt-8 bg-paper border border-dashed border-amber/40 rounded-sm p-6 sm:p-8 text-center hover:border-amber/60 transition-colors duration-300">
             <p className="font-display font-bold text-lg text-ink">Flota en expansión</p>
             <p className="font-body text-concrete text-sm mt-2 leading-relaxed max-w-lg mx-auto">
               Próximamente incorporaremos nuevas unidades para seguir brindando el mejor servicio

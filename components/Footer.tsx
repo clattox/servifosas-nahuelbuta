@@ -17,41 +17,42 @@ export default function Footer() {
       />
 
       <div className="mx-auto max-w-6xl relative">
-        <div className="grid md:grid-cols-[1.1fr_1fr] gap-12">
-          <div>
+        {/* 1 columna en mobile, 2 en desktop */}
+        <div className="flex flex-col md:grid md:grid-cols-[1.1fr_1fr] gap-10 md:gap-12">
+          <div className="text-center md:text-left">
             <img
               src="/images/logo-servifosas.png"
               alt="Servifosas Nahuelbuta"
               width={200}
               height={64}
               loading="lazy"
-              className="h-16 w-auto bg-paper rounded-sm p-2"
+              className="h-16 w-auto bg-paper rounded-sm p-2 mx-auto md:mx-0"
             />
-            <p className="font-body text-paper/70 mt-4 max-w-sm leading-relaxed">
+            <p className="font-body text-paper/70 mt-4 max-w-sm leading-relaxed mx-auto md:mx-0">
               Soluciones sanitarias eficientes y responsables para la Provincia de Arauco.
             </p>
 
             {/* Línea divisoria decorativa */}
-            <div className="blueprint-line w-48 mt-6 opacity-30" />
+            <div className="blueprint-line w-48 mt-6 opacity-30 mx-auto md:mx-0" />
 
             <p className="font-mono text-xs text-paper/50 mt-6">
               © {new Date().getFullYear()} Servifosas Nahuelbuta. Cañete, Región del Biobío.
             </p>
           </div>
 
-          <div className="font-body">
-            <h3 className="font-display font-bold text-lg mb-5 flex items-center gap-2">
+          <div className="font-body text-center md:text-left">
+            <h3 className="font-display font-bold text-lg mb-5 flex items-center gap-2 justify-center md:justify-start">
               Contacto
               <span className="w-2 h-2 rounded-full bg-amber animate-pulse-subtle" />
             </h3>
 
             <div className="space-y-4">
-              <div className="flex items-start gap-3 group">
+              <div className="flex items-start gap-3 group justify-center md:justify-start">
                 <MapPin size={18} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
                 <span className="text-paper/80 text-sm">Cañete, Provincia de Arauco, Biobío</span>
               </div>
 
-              <div className="flex items-start gap-3 group">
+              <div className="flex items-start gap-3 group justify-center md:justify-start">
                 <Phone size={18} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
                 <div className="flex flex-col gap-1.5">
                   {PHONES.map((p) => (
@@ -66,7 +67,7 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 group">
+              <div className="flex items-start gap-3 group justify-center md:justify-start">
                 <MessageCircle size={18} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
                 <a
                   href="https://wa.me/56993099113?text=Hola%2C%20quiero%20cotizar%20un%20servicio"
@@ -78,7 +79,7 @@ export default function Footer() {
                 </a>
               </div>
 
-              <div className="flex items-start gap-3 group">
+              <div className="flex items-start gap-3 group justify-center md:justify-start">
                 <Mail size={18} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
                 <a
                   href={`mailto:${EMAIL}`}

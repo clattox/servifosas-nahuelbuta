@@ -56,7 +56,8 @@ export default function Gallery() {
           </p>
         </RevealOnScroll>
 
-        <div className="mt-12 grid sm:grid-cols-2 gap-4 sm:gap-6">
+        {/* 1 columna en mobile, 2 en tablet/desktop */}
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           {PHOTOS.map((photo, i) => (
             <RevealOnScroll key={photo.src}>
               <div

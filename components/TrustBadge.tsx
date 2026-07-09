@@ -74,11 +74,11 @@ export default function TrustBadge() {
       </div>
 
       <div className="mx-auto max-w-6xl relative">
-        <div className="grid lg:grid-cols-[auto_1fr] gap-16 items-center">
-          {/* Sello — sin logos rotos */}
-          <RevealOnScroll className="flex flex-col items-center lg:items-start gap-6 shrink-0">
-            {/* Sello rediseñado - más impactante */}
-            <div className="group relative w-48 h-48 sm:w-56 sm:h-56">
+        {/* flex-col en mobile, flex-row en desktop */}
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
+          {/* Sello */}
+          <RevealOnScroll className="flex flex-col items-center shrink-0">
+            <div className="group relative w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56">
               {/* Anillo exterior */}
               <div className="absolute inset-0 rounded-full border-2 border-dashed border-petrol group-hover:border-amber transition-colors duration-500 animate-[spin_30s_linear_infinite]" />
               {/* Anillo interior */}
@@ -102,7 +102,7 @@ export default function TrustBadge() {
             </div>
           </RevealOnScroll>
 
-          <div>
+          <div className="text-center lg:text-left">
             <RevealOnScroll>
               <span className="font-mono text-xs tracking-widest text-forest">
                 RESPALDO FORMAL
@@ -119,7 +119,7 @@ export default function TrustBadge() {
             </RevealOnScroll>
 
             <RevealOnScroll>
-              <ul className="mt-6 grid sm:grid-cols-3 gap-3 font-body text-sm">
+              <ul className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 font-body text-sm">
                 {INSTITUTIONS.map((c) => (
                   <li
                     key={c}
@@ -136,7 +136,7 @@ export default function TrustBadge() {
               <p className="font-mono text-[11px] tracking-widest text-concrete mt-10 mb-4">
                 EMPRESAS COLABORADORAS
               </p>
-              <ul className="flex flex-wrap gap-2 font-body text-sm">
+              <ul className="flex flex-wrap gap-2 font-body text-sm justify-center lg:justify-start">
                 {COMPANIES.map((c) => (
                   <li
                     key={c}

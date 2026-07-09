@@ -34,10 +34,14 @@ export default function Navbar() {
     >
       <nav className="mx-auto max-w-6xl px-5 sm:px-8 flex items-center justify-between h-16 sm:h-20">
         <a href="#top" className="flex items-baseline gap-2 group">
-          <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-petrol group-hover:text-amber transition-colors duration-300">
+          <span className={`font-display font-extrabold text-lg sm:text-xl tracking-tight transition-colors duration-300 ${
+            scrolled ? "text-petrol group-hover:text-amber" : "text-paper group-hover:text-amber"
+          }`}>
             SERVIFOSAS
           </span>
-          <span className="font-mono text-[11px] sm:text-xs tracking-widest text-forest">
+          <span className={`font-mono text-[11px] sm:text-xs tracking-widest transition-colors duration-300 ${
+            scrolled ? "text-forest" : "text-paper/70"
+          }`}>
             NAHUELBUTA
           </span>
         </a>
@@ -72,10 +76,13 @@ export default function Navbar() {
           </a>
         </div>
 
+        {/* Botón hamburguesa: blanco sobre hero, petrol cuando scrolled */}
         <button
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden text-petrol p-2 -mr-2"
+          className={`md:hidden p-2 -mr-2 transition-colors duration-300 ${
+            open || scrolled ? "text-petrol" : "text-paper"
+          }`}
         >
           {open ? <X size={26} /> : <Menu size={26} />}
         </button>

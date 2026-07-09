@@ -2,7 +2,7 @@
 
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 
-const PHONES = ["+569 93099113", "+569 88965383", "+569 84099275"];
+const PHONES = ["+569 93099113", "+569 88965383", "+569 84518395"];
 const EMAIL = "servifosas.nahuelbuta@gmail.com";
 
 export default function Footer() {

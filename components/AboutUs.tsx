@@ -82,7 +82,7 @@ export default function AboutUs() {
       </div>
 
       <div className="mx-auto max-w-6xl relative">
-        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-14">
+        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-16">
           <RevealOnScroll>
             <span className="font-mono text-xs tracking-widest text-forest-light">
               QUIÉNES SOMOS

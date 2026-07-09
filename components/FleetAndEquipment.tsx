@@ -80,11 +80,11 @@ export default function FleetAndEquipment() {
           </p>
         </RevealOnScroll>
 
-        <div className="mt-12 grid sm:grid-cols-3 gap-5">
+        <div className="mt-16 grid sm:grid-cols-3 gap-8">
           {FLEET.map((f, i) => (
             <RevealOnScroll key={f.model}>
               <div
-                className="group bg-paper border border-concrete-light rounded-sm p-7 hover:border-petrol/30 hover:shadow-lg hover:shadow-black/5 transition-all duration-500 hover:-translate-y-1"
+                className="group bg-paper border border-concrete-light rounded-sm p-8 hover:border-petrol/30 hover:shadow-lg hover:shadow-black/5 transition-all duration-500 hover:-translate-y-1"
                 style={{ transitionDelay: `${i * 150}ms` }}
               >
                 <div className="w-12 h-12 bg-petrol/5 rounded-sm flex items-center justify-center group-hover:bg-petrol/10 transition-colors duration-300">

@@ -68,11 +68,11 @@ export default function Experience() {
           </h2>
         </RevealOnScroll>
 
-        <div className="mt-12 grid md:grid-cols-3 gap-6">
+        <div className="mt-16 grid md:grid-cols-3 gap-8">
           {ITEMS.map(({ icon: Icon, title, text }, i) => (
             <RevealOnScroll key={title}>
               <div
-                className="group bg-paper border border-concrete-light rounded-sm p-7 hover:border-forest/30 hover:shadow-lg hover:shadow-black/5 transition-all duration-500 hover:-translate-y-1"
+                className="group bg-paper border border-concrete-light rounded-sm p-8 hover:border-forest/30 hover:shadow-lg hover:shadow-black/5 transition-all duration-500 hover:-translate-y-1"
                 style={{ transitionDelay: `${i * 150}ms` }}
               >
                 <div className="w-12 h-12 bg-forest/5 rounded-sm flex items-center justify-center group-hover:bg-forest/10 transition-colors duration-300">

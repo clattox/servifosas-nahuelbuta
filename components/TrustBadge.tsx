@@ -74,7 +74,7 @@ export default function TrustBadge() {
       </div>
 
       <div className="mx-auto max-w-6xl relative">
-        <div className="grid lg:grid-cols-[auto_1fr] gap-14 items-center">
+        <div className="grid lg:grid-cols-[auto_1fr] gap-16 items-center">
           {/* Sello — sin logos rotos */}
           <RevealOnScroll className="flex flex-col items-center lg:items-start gap-6 shrink-0">
             {/* Sello rediseñado - más impactante */}
@@ -133,7 +133,7 @@ export default function TrustBadge() {
             </RevealOnScroll>
 
             <RevealOnScroll>
-              <p className="font-mono text-[11px] tracking-widest text-concrete mt-8 mb-3">
+              <p className="font-mono text-[11px] tracking-widest text-concrete mt-10 mb-4">
                 EMPRESAS COLABORADORAS
               </p>
               <ul className="flex flex-wrap gap-2 font-body text-sm">

@@ -58,7 +58,7 @@ export default function HeroSection() {
 
       <div className="mx-auto max-w-6xl relative">
         <div className="grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-14 items-start">
-          <div className="flex flex-col items-start gap-6">
+          <div className="flex flex-col items-start gap-8">
             {/* Logo más grande */}
             <div className="animate-fade-up">
               <img
@@ -120,7 +120,7 @@ export default function HeroSection() {
         {/* Elemento firma: la ruta del servicio */}
         <div
           ref={diagramRef}
-          className="mt-16 sm:mt-20 rounded-sm border border-concrete-light bg-paper/60 py-6 sm:py-8 overflow-x-auto opacity-0"
+          className="mt-16 sm:mt-24 rounded-sm border border-concrete-light bg-paper/60 py-8 sm:py-10 overflow-x-auto opacity-0"
         >
           <RouteDiagram className="w-full min-w-[560px] h-auto px-4" />
         </div>

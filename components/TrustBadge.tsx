@@ -21,8 +21,8 @@ export default function TrustBadge() {
   return (
     <section id="confianza" className="px-5 sm:px-8 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl grid lg:grid-cols-[auto_1fr] gap-14 items-center">
-        {/* Sello: evoca un timbre oficial de resolución sanitaria */}
-        <div className="flex justify-center lg:justify-start shrink-0">
+        {/* Sello + logos oficiales reales de las entidades que respaldan el servicio */}
+        <div className="flex flex-col items-center lg:items-start gap-6 shrink-0">
           <div className="stamp-rotate w-44 h-44 sm:w-52 sm:h-52 rounded-full border-2 border-dashed border-petrol flex flex-col items-center justify-center text-center px-4">
             <span className="font-mono text-[10px] tracking-widest text-petrol">
               RESOLUCIÓN SANITARIA
@@ -35,6 +35,19 @@ export default function TrustBadge() {
             <span className="font-mono text-[10px] tracking-widest text-forest mt-2">
               VIGENTE
             </span>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <img
+              src="/images/logo-salud-biobio.png"
+              alt="Servicio de Salud Biobío, Ministerio de Salud"
+              className="h-14 w-auto border border-concrete-light bg-white p-1.5"
+            />
+            <img
+              src="/images/logo-essbio.png"
+              alt="ESSBIO"
+              className="h-14 w-auto border border-concrete-light bg-white p-1.5"
+            />
           </div>
         </div>
 

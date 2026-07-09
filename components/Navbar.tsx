@@ -33,16 +33,29 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto max-w-6xl px-5 sm:px-8 flex items-center justify-between h-16 sm:h-20 gap-4">
-        <a href="#top" className="flex items-baseline gap-2 group shrink-0 max-w-[180px] sm:max-w-none">
-          <span className={`font-display font-extrabold text-lg sm:text-xl tracking-tight transition-colors duration-300 whitespace-nowrap ${
-            scrolled ? "text-petrol group-hover:text-amber" : "text-paper group-hover:text-amber"
-          }`}>
-            SERVIFOSAS
-          </span>
-          <span className={`font-mono text-[11px] sm:text-xs tracking-widest transition-colors duration-300 whitespace-nowrap ${
-            scrolled ? "text-forest" : "text-white"
-          }`}>
-            NAHUELBUTA
+        <a href="#top" className="flex items-center gap-2 group shrink-0">
+          {/* Logo imagen en mobile, texto en desktop */}
+          <img
+            src="/images/logo-servifosas.png"
+            alt="Servifosas Nahuelbuta"
+            width={160}
+            height={48}
+            loading="eager"
+            className={`h-8 sm:hidden w-auto transition-opacity duration-300 ${
+              scrolled ? "" : "brightness-0 invert"
+            }`}
+          />
+          <span className={`hidden sm:flex items-baseline gap-2 group`}>
+            <span className={`font-display font-extrabold text-lg sm:text-xl tracking-tight transition-colors duration-300 whitespace-nowrap ${
+              scrolled ? "text-petrol group-hover:text-amber" : "text-paper group-hover:text-amber"
+            }`}>
+              SERVIFOSAS
+            </span>
+            <span className={`font-mono text-[11px] sm:text-xs tracking-widest transition-colors duration-300 whitespace-nowrap ${
+              scrolled ? "text-forest" : "text-white"
+            }`}>
+              NAHUELBUTA
+            </span>
           </span>
         </a>
 

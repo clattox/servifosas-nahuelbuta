@@ -115,7 +115,7 @@ export default function AboutUs() {
             {VALUES.map(({ icon: Icon, title, text, color }, i) => (
               <RevealOnScroll key={title}>
                 <div
-                  className={`group rounded-sm bg-paper/5 border border-paper/15 p-6 hover:bg-paper/10 transition-all duration-500 h-full flex flex-col ${color} border-l-2 hover:border-l-[3px]`}
+                  className={`group rounded-sm bg-paper/5 border border-paper/15 p-6 hover:bg-paper/10 hover:shadow-lg hover:shadow-black/10 transition-all duration-500 h-full flex flex-col ${color}`}
                   style={{ transitionDelay: `${i * 100}ms` }}
                 >
                   <Icon className="text-amber group-hover:scale-110 transition-transform duration-300" size={26} strokeWidth={1.75} />

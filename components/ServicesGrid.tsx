@@ -84,7 +84,7 @@ export default function ServicesGrid() {
           {SERVICES.map(({ code, icon: Icon, title, text, accent, bgAccent, iconBg }, i) => (
             <RevealOnScroll key={code}>
               <div
-                className={`group relative bg-white/60 border ${accent} border-t-4 rounded-sm p-7 flex flex-col hover:shadow-xl hover:shadow-black/5 transition-all duration-500 hover:-translate-y-1 ${bgAccent}`}
+                className={`group relative bg-white/60 border border-concrete-light/40 rounded-sm p-7 flex flex-col hover:shadow-xl hover:shadow-black/5 hover:border-concrete-light transition-all duration-500 hover:-translate-y-1 ${bgAccent}`}
                 style={{ transitionDelay: `${i * 150}ms` }}
               >
                 {/* Código de ruta */}

@@ -49,7 +49,7 @@ export default function RouteDiagram({ className = "" }: RouteDiagramProps) {
 
       {/* Nodo 1: Fosa */}
       <g>
-        <circle cx="90" cy="90" r="36" fill="#1B3A4B" />
+        <circle cx="90" cy="90" r="36" fill="#1B3A4B" className="animate-node-pulse" style={{ animationDelay: '0s' }} />
         <circle cx="90" cy="90" r="30" fill="none" stroke="#F5F2EA" strokeWidth="0.5" opacity="0.3" />
         <path
           d="M74 104 L90 74 L106 104 Z"
@@ -76,7 +76,7 @@ export default function RouteDiagram({ className = "" }: RouteDiagramProps) {
 
       {/* Nodo 2: Camión */}
       <g>
-        <circle cx="360" cy="90" r="36" fill="#3F6B4C" />
+        <circle cx="360" cy="90" r="36" fill="#3F6B4C" className="animate-node-pulse" style={{ animationDelay: '1s' }} />
         <circle cx="360" cy="90" r="30" fill="none" stroke="#F5F2EA" strokeWidth="0.5" opacity="0.3" />
         {/* Cabina */}
         <rect x="343" y="80" width="22" height="14" rx="2" stroke="#F5F2EA" strokeWidth="2.2" />
@@ -105,7 +105,7 @@ export default function RouteDiagram({ className = "" }: RouteDiagramProps) {
 
       {/* Nodo 3: Planta */}
       <g>
-        <circle cx="630" cy="90" r="36" fill="#1B3A4B" />
+        <circle cx="630" cy="90" r="36" fill="#1B3A4B" className="animate-node-pulse" style={{ animationDelay: '2s' }} />
         <circle cx="630" cy="90" r="30" fill="none" stroke="#F5F2EA" strokeWidth="0.5" opacity="0.3" />
         {/* Edificio planta */}
         <rect x="614" y="76" width="10" height="22" rx="1" stroke="#F5F2EA" strokeWidth="2.2" />

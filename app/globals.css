@@ -44,11 +44,15 @@
   /* Animaciones base */
   --animate-fade-in: fade-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-up-fast: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-scale-in: scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-slide-right: slide-right 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-left: slide-left 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-dash-draw: dash-draw 2s ease-in-out forwards;
   --animate-pulse-subtle: pulse-subtle 3s ease-in-out infinite;
   --animate-float: float 6s ease-in-out infinite;
+  --animate-reveal-up: reveal-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-node-pulse: node-pulse 3s ease-in-out infinite;
 }
 
 @keyframes fade-in {
@@ -71,6 +75,11 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
+@keyframes slide-left {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
 @keyframes dash-draw {
   to { stroke-dashoffset: 0; }
 }
@@ -83,6 +92,26 @@
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes node-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
 }
 
 html {

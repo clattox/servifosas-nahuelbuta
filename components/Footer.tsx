@@ -38,6 +38,17 @@ export default function Footer() {
             <p className="font-mono text-xs text-paper/50 mt-6">
               © {new Date().getFullYear()} Servifosas Nahuelbuta. Cañete, Región del Biobío.
             </p>
+            <p className="font-mono text-xs text-paper/40 mt-2 text-center md:text-left">
+              Diseñado y desarrollado por{" "}
+              <a
+                href="https://claunet.cl"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-amber transition-colors"
+              >
+                ClauNet
+              </a>
+            </p>
           </div>
 
           <div className="font-body text-center md:text-left">

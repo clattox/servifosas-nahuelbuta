@@ -6,18 +6,15 @@ import { Gauge } from "lucide-react";
 const FLEET = [
   {
     model: "Chevrolet NKR 513",
-    capacity: "5 m³",
+    capacity: "1 m³",
     use: "Camión limpia-fosas para obras, faenas y contratos de mayor volumen.",
+    image: "/images/camion-nkr-frente.jpg",
   },
   {
     model: "Chevrolet NQR 919",
-    capacity: "3 m³",
-    use: "Ideal para parcelas, viviendas y arriendos puntuales de baños químicos.",
-  },
-  {
-    model: "Chevrolet NPR70PL",
     capacity: "5 m³",
-    use: "Segunda unidad de 5 m³, para cubrir dos frentes de trabajo en simultáneo.",
+    use: "Ideal para parcelas, viviendas y arriendos puntuales de baños químicos.",
+    image: "/images/camion-nqr-frente.jpg",
   },
 ];
 
@@ -74,31 +71,54 @@ export default function FleetAndEquipment() {
             Flota propia, dimensionada para cada faena
           </h2>
           <p className="font-body text-concrete mt-5 leading-relaxed max-w-xl">
-            Contamos con tres camiones limpia-fosas de distinta capacidad, lo que nos permite
+            Contamos con dos camiones limpia-fosas de distinta capacidad, lo que nos permite
             responder tanto a solicitudes domiciliarias como a contratos de obra de mayor escala,
             sin subcontratar el traslado.
           </p>
         </RevealOnScroll>
 
-        <div className="mt-16 grid sm:grid-cols-3 gap-8">
+        <div className="mt-16 grid sm:grid-cols-2 gap-8">
           {FLEET.map((f, i) => (
             <RevealOnScroll key={f.model}>
               <div
-                className="group bg-paper border border-concrete-light rounded-sm p-8 hover:border-petrol/30 hover:shadow-lg hover:shadow-black/5 transition-all duration-500 hover:-translate-y-1"
+                className="group bg-paper border border-concrete-light rounded-sm overflow-hidden hover:border-petrol/30 hover:shadow-lg hover:shadow-black/5 transition-all duration-500 hover:-translate-y-1"
                 style={{ transitionDelay: `${i * 150}ms` }}
               >
-                <div className="w-12 h-12 bg-petrol/5 rounded-sm flex items-center justify-center group-hover:bg-petrol/10 transition-colors duration-300">
-                  <Gauge className="text-petrol group-hover:scale-110 transition-transform duration-300" size={24} strokeWidth={1.6} />
+                {/* Foto del camión */}
+                <div className="relative h-48 sm:h-56 overflow-hidden">
+                  <img
+                    src={f.image}
+                    alt={`${f.model} de Servifosas Nahuelbuta`}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-paper/60 to-transparent" />
                 </div>
-                <p className="font-mono text-3xl text-petrol mt-4 tracking-tight group-hover:text-amber transition-colors duration-300">
-                  {f.capacity}
-                </p>
-                <p className="font-display font-bold text-sm mt-2 text-ink">{f.model}</p>
-                <p className="font-body text-concrete text-sm mt-2.5 leading-relaxed">{f.use}</p>
+                <div className="p-8">
+                  <div className="w-12 h-12 bg-petrol/5 rounded-sm flex items-center justify-center group-hover:bg-petrol/10 transition-colors duration-300">
+                    <Gauge className="text-petrol group-hover:scale-110 transition-transform duration-300" size={24} strokeWidth={1.6} />
+                  </div>
+                  <p className="font-mono text-3xl text-petrol mt-4 tracking-tight group-hover:text-amber transition-colors duration-300">
+                    {f.capacity}
+                  </p>
+                  <p className="font-display font-bold text-sm mt-2 text-ink">{f.model}</p>
+                  <p className="font-body text-concrete text-sm mt-2.5 leading-relaxed">{f.use}</p>
+                </div>
               </div>
             </RevealOnScroll>
           ))}
         </div>
+
+        {/* Tarjeta de flota en expansión */}
+        <RevealOnScroll>
+          <div className="mt-8 bg-paper border border-dashed border-amber/40 rounded-sm p-8 text-center hover:border-amber/60 transition-colors duration-300">
+            <p className="font-display font-bold text-lg text-ink">Flota en expansión</p>
+            <p className="font-body text-concrete text-sm mt-2 leading-relaxed max-w-lg mx-auto">
+              Próximamente incorporaremos nuevas unidades para seguir brindando el mejor servicio
+              en toda la Provincia de Arauco.
+            </p>
+          </div>
+        </RevealOnScroll>
       </div>
     </section>
   );

@@ -1,127 +1,89 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import RouteDiagram from "./RouteDiagram";
-
 export default function HeroSection() {
-  const diagramRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("animate-fade-up");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    if (diagramRef.current) {
-      observer.observe(diagramRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
       id="top"
-      className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 px-5 sm:px-8 overflow-hidden"
+      className="relative min-h-screen flex flex-col"
     >
-      {/* Fondo paper con textura */}
-      <div className="absolute inset-0 paper-texture" />
-
-      {/* Patrón topográfico muy sutil sobre fondo claro */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
-        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-          <path d="M50 200 Q100 150 150 200 T250 200 T350 200" stroke="#1B3A4B" strokeWidth="0.5" fill="none" />
-          <path d="M50 220 Q100 170 150 220 T250 220 T350 220" stroke="#1B3A4B" strokeWidth="0.5" fill="none" />
-          <path d="M50 240 Q100 190 150 240 T250 240 T350 240" stroke="#1B3A4B" strokeWidth="0.5" fill="none" />
-          <path d="M50 180 Q100 130 150 180 T250 180 T350 180" stroke="#1B3A4B" strokeWidth="0.5" fill="none" />
-          <path d="M50 160 Q100 110 150 160 T250 160 T350 160" stroke="#1B3A4B" strokeWidth="0.5" fill="none" />
-        </svg>
+      {/* Foto de fondo a pantalla completa */}
+      <div className="absolute inset-0">
+        <img
+          src="/images/hero-camion-lago.jpg"
+          alt="Camión NQR 919 de Servifosas Nahuelbuta frente al lago, Provincia de Arauco"
+          className="w-full h-full object-cover"
+          loading="eager"
+        />
+        {/* Overlay oscuro */}
+        <div className="absolute inset-0 bg-ink/70" />
       </div>
 
-      {/* Línea decorativa tipo plano técnico - esquina superior derecha */}
-      <div className="absolute top-0 right-0 w-64 h-64 opacity-[0.04] pointer-events-none">
-        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="100" cy="100" r="80" stroke="#1B3A4B" strokeWidth="0.5" />
-          <circle cx="100" cy="100" r="60" stroke="#1B3A4B" strokeWidth="0.5" />
-          <circle cx="100" cy="100" r="40" stroke="#1B3A4B" strokeWidth="0.5" />
-          <line x1="20" y1="100" x2="180" y2="100" stroke="#1B3A4B" strokeWidth="0.3" />
-          <line x1="100" y1="20" x2="100" y2="180" stroke="#1B3A4B" strokeWidth="0.3" />
-        </svg>
-      </div>
-
-      <div className="mx-auto max-w-6xl relative">
-        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-14 items-start">
-          <div className="flex flex-col items-start gap-8">
-            {/* Logo más grande */}
-            <div className="animate-fade-up" style={{ animationDelay: '0ms' }}>
-              <img
-                src="/images/logo-servifosas.png"
-                alt="Servifosas Nahuelbuta"
-                width={320}
-                height={128}
-                loading="eager"
-                className="h-28 sm:h-32 w-auto"
-              />
-            </div>
-
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-ink animate-fade-up text-balance" style={{ animationDelay: '150ms' }}>
-              Limpieza de fosas y soluciones sanitarias,{" "}
-              <span className="text-petrol relative inline-block">
-                hechas para durar.
-                <span className="absolute -bottom-1 left-0 w-full h-[3px] bg-amber/60 rounded-full" />
-              </span>
-            </h1>
-
-            <p className="font-body text-lg sm:text-xl text-concrete max-w-xl animate-fade-up" style={{ animationDelay: '300ms' }}>
-              Soluciones sanitarias eficientes y responsables.
-            </p>
-
-            <div className="flex flex-wrap gap-4 pt-2 animate-fade-up" style={{ animationDelay: '450ms' }}>
-              <a
-                href="#contacto"
-                className="inline-flex items-center rounded-sm bg-amber text-paper font-medium px-6 py-3.5 hover:bg-amber/90 transition-all duration-300 hover:shadow-lg hover:shadow-amber/25 active:scale-[0.97]"
-              >
-                Cotizar servicio
-              </a>
-              <a
-                href="#servicios"
-                className="inline-flex items-center rounded-sm border border-petrol text-petrol font-medium px-6 py-3.5 hover:bg-petrol hover:text-paper transition-all duration-300 active:scale-[0.97]"
-              >
-                Ver servicios
-              </a>
-            </div>
+      {/* Contenido principal centrado */}
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-8">
+        <div className="mx-auto max-w-4xl w-full flex flex-col items-center text-center">
+          {/* Logo */}
+          <div className="animate-fade-up" style={{ animationDelay: '0ms' }}>
+            <img
+              src="/images/logo-servifosas.png"
+              alt="Servifosas Nahuelbuta"
+              width={320}
+              height={128}
+              loading="eager"
+              className="h-28 sm:h-32 w-auto brightness-0 invert"
+            />
           </div>
 
-          {/* Figura: foto de terreno con filtro atmosférico */}
-          <figure className="border border-concrete-light bg-white/40 p-2.5 animate-scale-in">
-            <div className="relative overflow-hidden group">
-              <img
-                src="/images/hero-bg.jpg"
-                alt="Camión limpia-fosas de Servifosas Nahuelbuta en terreno, realizando extracción"
-                width={600}
-                height={400}
-                loading="lazy"
-                className="w-full h-64 sm:h-72 lg:h-80 object-cover transition-transform duration-700 group-hover:scale-[1.03] filter blur-[1px] saturate-75 brightness-90"
-              />
-              {/* Overlay sutil en hover */}
-              <div className="absolute inset-0 bg-petrol/0 group-hover:bg-petrol/5 transition-colors duration-500" />
-            </div>
-          </figure>
-        </div>
+          <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-paper animate-fade-up text-balance mt-8" style={{ animationDelay: '150ms' }}>
+            Limpieza de fosas y soluciones sanitarias,{" "}
+            <span className="text-amber relative inline-block">
+              hechas para durar.
+              <span className="absolute -bottom-1 left-0 w-full h-[3px] bg-amber/60 rounded-full" />
+            </span>
+          </h1>
 
-        {/* Elemento firma: la ruta del servicio */}
-        <div
-          ref={diagramRef}
-          className="mt-16 sm:mt-24 rounded-sm border border-concrete-light bg-paper/60 py-8 sm:py-10 overflow-x-auto opacity-0"
-        >
-          <RouteDiagram className="w-full min-w-[560px] h-auto px-4" />
+          <p className="font-body text-lg sm:text-xl text-paper/80 max-w-xl animate-fade-up mt-6" style={{ animationDelay: '300ms' }}>
+            Soluciones sanitarias eficientes y responsables en la Provincia de Arauco.
+          </p>
+
+          {/* Botones CTA */}
+          <div className="flex flex-wrap gap-4 pt-8 animate-fade-up" style={{ animationDelay: '450ms' }}>
+            <a
+              href="https://wa.me/56993099113?text=Hola,%20quiero%20cotizar%20un%20servicio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-sm bg-[#25D366] text-white font-medium px-8 py-4 hover:bg-[#25D366]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#25D366]/25 active:scale-[0.97] text-base"
+            >
+              Solicitar por WhatsApp
+            </a>
+            <a
+              href="tel:+56993099113"
+              className="inline-flex items-center rounded-sm border-2 border-paper/60 text-paper font-medium px-8 py-4 hover:bg-paper/10 transition-all duration-300 active:scale-[0.97] text-base"
+            >
+              Llamar ahora
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Franja inferior con beneficios */}
+      <div className="relative z-10 pb-8 sm:pb-10 px-5 sm:px-8">
+        <div className="mx-auto max-w-5xl grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          {[
+            { icon: "✓", text: "Más de 10 años de experiencia" },
+            { icon: "✓", text: "Resolución Sanitaria vigente" },
+            { icon: "✓", text: "Contrato con ESSBIO" },
+            { icon: "✓", text: "Cobertura Provincia de Arauco" },
+          ].map((item) => (
+            <div
+              key={item.text}
+              className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-sm px-4 py-3 text-center"
+            >
+              <span className="text-amber text-sm font-bold">{item.icon}</span>
+              <p className="text-paper/90 text-xs sm:text-sm mt-1 font-body leading-tight">
+                {item.text}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -8,9 +8,11 @@ export default function Footer() {
     <footer id="contacto" className="px-5 sm:px-8 py-16 sm:py-20 bg-ink text-paper">
       <div className="mx-auto max-w-6xl grid md:grid-cols-[1.1fr_1fr] gap-12">
         <div>
-          <span className="font-display font-extrabold text-2xl tracking-tight">
-            SERVIFOSAS <span className="text-forest-light">NAHUELBUTA</span>
-          </span>
+          <img
+            src="/images/logo-servifosas.png"
+            alt="Servifosas Nahuelbuta"
+            className="h-16 w-auto bg-paper rounded-sm p-2"
+          />
           <p className="font-body text-paper/70 mt-4 max-w-sm leading-relaxed">
             Soluciones sanitarias eficientes y responsables para la Provincia de Arauco.
           </p>

@@ -6,6 +6,12 @@ export default function HeroSection() {
       <div className="mx-auto max-w-6xl">
         <div className="grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-14 items-start">
           <div className="flex flex-col items-start gap-6">
+            <img
+              src="/images/logo-servifosas.png"
+              alt="Servifosas Nahuelbuta"
+              className="h-20 sm:h-24 w-auto"
+            />
+
             <span className="font-mono text-xs tracking-widest text-forest border border-forest/40 rounded-sm px-3 py-1">
               PROVINCIA DE ARAUCO · REGIÓN DEL BIOBÍO
             </span>

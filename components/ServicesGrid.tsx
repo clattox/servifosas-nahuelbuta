@@ -89,7 +89,7 @@ export default function ServicesGrid() {
             return (
             <RevealOnScroll key={code}>
               <div
-                className={`group relative bg-white/60 border border-concrete-light/40 rounded-sm p-8 flex flex-col hover:shadow-xl hover:shadow-black/5 hover:border-concrete-light transition-all duration-500 hover:-translate-y-1 ${bgAccent}`}
+                className={`group relative bg-white/70 border border-concrete-light/40 rounded-sm p-8 flex flex-col hover:shadow-xl hover:shadow-black/5 hover:border-concrete-light transition-all duration-500 hover:-translate-y-1 ${bgAccent}`}
                 style={{ transitionDelay: `${i * 150}ms` }}
               >
                 {/* Código de ruta */}

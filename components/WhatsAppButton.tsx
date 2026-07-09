@@ -12,7 +12,7 @@ export default function WhatsAppButton() {
       aria-label="Contactar por WhatsApp"
     >
       <MessageCircle size={22} fill="white" stroke="none" />
-      <span className="font-body text-sm font-medium hidden sm:inline group-hover:block">
+      <span className="font-body text-sm font-medium hidden sm:inline">
         Cotizar por WhatsApp
       </span>
     </a>

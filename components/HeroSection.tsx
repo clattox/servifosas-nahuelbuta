@@ -60,7 +60,7 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-14 items-start">
           <div className="flex flex-col items-start gap-8">
             {/* Logo más grande */}
-            <div className="animate-fade-up">
+            <div className="animate-fade-up" style={{ animationDelay: '0ms' }}>
               <img
                 src="/images/logo-servifosas.png"
                 alt="Servifosas Nahuelbuta"
@@ -71,8 +71,7 @@ export default function HeroSection() {
               />
             </div>
 
-
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-ink animate-fade-up text-balance">
+            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-ink animate-fade-up text-balance" style={{ animationDelay: '150ms' }}>
               Limpieza de fosas y soluciones sanitarias,{" "}
               <span className="text-petrol relative inline-block">
                 hechas para durar.
@@ -80,11 +79,11 @@ export default function HeroSection() {
               </span>
             </h1>
 
-            <p className="font-body text-lg sm:text-xl text-concrete max-w-xl animate-fade-up">
+            <p className="font-body text-lg sm:text-xl text-concrete max-w-xl animate-fade-up" style={{ animationDelay: '300ms' }}>
               Soluciones sanitarias eficientes y responsables.
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-2 animate-fade-up">
+            <div className="flex flex-wrap gap-4 pt-2 animate-fade-up" style={{ animationDelay: '450ms' }}>
               <a
                 href="#contacto"
                 className="inline-flex items-center rounded-sm bg-amber text-paper font-medium px-6 py-3.5 hover:bg-amber/90 transition-all duration-300 hover:shadow-lg hover:shadow-amber/25 active:scale-[0.97]"

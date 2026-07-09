@@ -6,6 +6,7 @@ import FleetAndEquipment from "@/components/FleetAndEquipment";
 import TrustBadge from "@/components/TrustBadge";
 import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <TrustBadge />
       <Experience />
       <Footer />
+      <WhatsAppButton />
     </main>
   );
 }

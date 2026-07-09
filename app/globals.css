@@ -17,6 +17,49 @@
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Animaciones base */
+  --animate-fade-in: fade-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scale-in: scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-right: slide-right 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-dash-draw: dash-draw 2s ease-in-out forwards;
+  --animate-pulse-subtle: pulse-subtle 3s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-right {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes dash-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 html {
@@ -59,4 +102,56 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-amber);
   outline-offset: 3px;
+}
+
+/* Scrollbar sutil tipo ficha técnica */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper-dim);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-concrete-light);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-concrete);
+}
+
+/* Línea decorativa tipo "plano" para separadores */
+.blueprint-line {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-concrete-light) 0px,
+    var(--color-concrete-light) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  height: 1px;
+}
+
+/* Efecto de sello/timbre para elementos de autoridad */
+.stamp-effect {
+  position: relative;
+}
+.stamp-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-amber);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.stamp-effect:hover::after {
+  opacity: 1;
+}
+
+/* Clip diagonal para secciones */
+.clip-diagonal {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 40px));
+}
+.clip-diagonal-reverse {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%);
 }

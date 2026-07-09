@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { Truck, Recycle, DoorOpen } from "lucide-react";
 
 const SERVICES = [
@@ -7,6 +10,8 @@ const SERVICES = [
     title: "Limpieza de fosas",
     text: "Extracción y traslado seguro de residuos hasta planta de tratamiento autorizada.",
     accent: "border-petrol",
+    bgAccent: "bg-petrol/5",
+    iconBg: "bg-petrol/10",
   },
   {
     code: "RUTA-RES",
@@ -14,6 +19,8 @@ const SERVICES = [
     title: "Gestión de residuos",
     text: "Extracción de residuos desde baños químicos portátiles, con disposición conforme a norma.",
     accent: "border-forest",
+    bgAccent: "bg-forest/5",
+    iconBg: "bg-forest/10",
   },
   {
     code: "RUTA-ARR",
@@ -21,29 +28,86 @@ const SERVICES = [
     title: "Arriendo de baños químicos",
     text: "Unidades estándar para obras, parcelas, eventos y faenas, con mantención incluida.",
     accent: "border-amber",
+    bgAccent: "bg-amber/5",
+    iconBg: "bg-amber/10",
   },
 ];
 
+function useScrollReveal() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).classList.add("animate-fade-up");
+            (entry.target as HTMLElement).style.opacity = "1";
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return ref;
+}
+
+function RevealOnScroll({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const ref = useScrollReveal();
+  return (
+    <div ref={ref} className={`opacity-0 ${className}`}>
+      {children}
+    </div>
+  );
+}
+
 export default function ServicesGrid() {
   return (
-    <section id="servicios" className="px-5 sm:px-8 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl">
-        <span className="font-mono text-xs tracking-widest text-forest">NUESTROS SERVICIOS</span>
-        <h2 className="font-display font-bold text-3xl sm:text-4xl mt-3 max-w-2xl text-ink">
-          Tres pilares que cubren todo el ciclo sanitario
-        </h2>
+    <section id="servicios" className="relative px-5 sm:px-8 py-20 sm:py-28 overflow-hidden">
+      {/* Línea decorativa de plano */}
+      <div className="absolute top-0 left-0 right-0 blueprint-line" />
+
+      <div className="mx-auto max-w-6xl relative">
+        <RevealOnScroll>
+          <span className="font-mono text-xs tracking-widest text-forest">NUESTROS SERVICIOS</span>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl mt-3 max-w-2xl text-ink">
+            Tres pilares que cubren todo el ciclo sanitario
+          </h2>
+        </RevealOnScroll>
 
         <div className="mt-14 grid md:grid-cols-3 gap-6">
-          {SERVICES.map(({ code, icon: Icon, title, text, accent }) => (
-            <div
-              key={code}
-              className={`bg-white/60 border ${accent} border-t-4 rounded-sm p-7 flex flex-col`}
-            >
-              <span className="font-mono text-[11px] tracking-widest text-concrete">{code}</span>
-              <Icon className="text-petrol mt-4" size={30} strokeWidth={1.6} />
-              <h3 className="font-display font-bold text-xl mt-4 text-ink">{title}</h3>
-              <p className="font-body text-concrete text-sm mt-2.5 leading-relaxed">{text}</p>
-            </div>
+          {SERVICES.map(({ code, icon: Icon, title, text, accent, bgAccent, iconBg }, i) => (
+            <RevealOnScroll key={code}>
+              <div
+                className={`group relative bg-white/60 border ${accent} border-t-4 rounded-sm p-7 flex flex-col hover:shadow-xl hover:shadow-black/5 transition-all duration-500 hover:-translate-y-1 ${bgAccent}`}
+                style={{ transitionDelay: `${i * 150}ms` }}
+              >
+                {/* Código de ruta */}
+                <span className="font-mono text-[11px] tracking-widest text-concrete/60 group-hover:text-concrete transition-colors duration-300">
+                  {code}
+                </span>
+
+                {/* Icono con fondo */}
+                <div className={`mt-4 w-12 h-12 ${iconBg} rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                  <Icon className="text-petrol" size={24} strokeWidth={1.6} />
+                </div>
+
+                <h3 className="font-display font-bold text-xl mt-4 text-ink group-hover:text-petrol transition-colors duration-300">
+                  {title}
+                </h3>
+                <p className="font-body text-concrete text-sm mt-2.5 leading-relaxed flex-1">
+                  {text}
+                </p>
+
+                {/* Línea decorativa inferior que se revela en hover */}
+                <div className={`mt-6 h-[2px] w-0 group-hover:w-full transition-all duration-500 rounded-full ${accent.replace('border-', 'bg-')}`} />
+              </div>
+            </RevealOnScroll>
           ))}
         </div>
       </div>

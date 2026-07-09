@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 
 const LINKS = [
   { href: "#nosotros", label: "Nosotros" },
@@ -25,13 +25,15 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-paper/95 backdrop-blur border-b border-concrete-light" : "bg-transparent"
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? "bg-paper/90 backdrop-blur-xl border-b border-concrete-light shadow-[0_1px_0_rgba(0,0,0,0.03)]"
+          : "bg-transparent"
       }`}
     >
       <nav className="mx-auto max-w-6xl px-5 sm:px-8 flex items-center justify-between h-16 sm:h-20">
         <a href="#top" className="flex items-baseline gap-2 group">
-          <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-petrol">
+          <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-petrol group-hover:text-amber transition-colors duration-300">
             SERVIFOSAS
           </span>
           <span className="font-mono text-[11px] sm:text-xs tracking-widest text-forest">
@@ -42,44 +44,71 @@ export default function Navbar() {
         <ul className="hidden md:flex items-center gap-8 font-body text-sm text-ink/80">
           {LINKS.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="hover:text-petrol transition-colors">
+              <a
+                href={l.href}
+                className="relative py-1 hover:text-petrol transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-amber after:transition-all after:duration-300 hover:after:w-full"
+              >
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <a
-          href="#contacto"
-          className="hidden md:inline-flex items-center rounded-sm bg-petrol text-paper text-sm font-medium px-4 py-2.5 hover:bg-petrol-light transition-colors"
-        >
-          Cotizar servicio
-        </a>
+        <div className="hidden md:flex items-center gap-3">
+          <a
+            href="tel:+56993099113"
+            className="inline-flex items-center gap-2 text-concrete hover:text-petrol transition-colors font-mono text-xs"
+            aria-label="Llamar al +569 93099113"
+          >
+            <Phone size={14} strokeWidth={1.5} />
+            +569 93099113
+          </a>
+          <a
+            href="#contacto"
+            className="inline-flex items-center rounded-sm bg-petrol text-paper text-sm font-medium px-4 py-2.5 hover:bg-petrol-light transition-all duration-300 hover:shadow-lg hover:shadow-petrol/20 active:scale-[0.97]"
+          >
+            Cotizar servicio
+          </a>
+        </div>
 
         <button
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden text-petrol"
+          className="md:hidden text-petrol p-2 -mr-2"
         >
           {open ? <X size={26} /> : <Menu size={26} />}
         </button>
       </nav>
 
       {open && (
-        <div className="md:hidden bg-paper border-t border-concrete-light px-5 pb-6 pt-2">
+        <div className="md:hidden bg-paper/95 backdrop-blur-xl border-t border-concrete-light px-5 pb-6 pt-2 animate-fade-in">
           <ul className="flex flex-col gap-4 font-body text-base">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block py-1 text-ink">
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-1 text-ink hover:text-petrol transition-colors"
+                >
                   {l.label}
                 </a>
               </li>
             ))}
+            <li className="pt-2 border-t border-concrete-light">
+              <a
+                href="tel:+56993099113"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2 py-2 text-concrete font-mono text-sm"
+              >
+                <Phone size={14} strokeWidth={1.5} />
+                +569 93099113
+              </a>
+            </li>
             <li>
               <a
                 href="#contacto"
                 onClick={() => setOpen(false)}
-                className="mt-2 inline-flex w-full justify-center rounded-sm bg-petrol text-paper text-sm font-medium px-4 py-3"
+                className="mt-2 inline-flex w-full justify-center rounded-sm bg-petrol text-paper text-sm font-medium px-4 py-3 hover:bg-petrol-light transition-colors"
               >
                 Cotizar servicio
               </a>

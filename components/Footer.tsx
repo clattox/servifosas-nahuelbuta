@@ -1,57 +1,90 @@
-import { Phone, Mail, MapPin } from "lucide-react";
+"use client";
+
+import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 
 const PHONES = ["+569 93099113", "+569 88965383", "+569 84099275"];
 const EMAIL = "servifosas.nahuelbuta@gmail.com";
 
 export default function Footer() {
   return (
-    <footer id="contacto" className="px-5 sm:px-8 py-16 sm:py-20 bg-ink text-paper">
-      <div className="mx-auto max-w-6xl grid md:grid-cols-[1.1fr_1fr] gap-12">
-        <div>
-          <img
-            src="/images/logo-servifosas.png"
-            alt="Servifosas Nahuelbuta"
-            className="h-16 w-auto bg-paper rounded-sm p-2"
-          />
-          <p className="font-body text-paper/70 mt-4 max-w-sm leading-relaxed">
-            Soluciones sanitarias eficientes y responsables para la Provincia de Arauco.
-          </p>
-          <p className="font-mono text-xs text-paper/50 mt-8">
-            © {new Date().getFullYear()} Servifosas Nahuelbuta. Cañete, Región del Biobío.
-          </p>
-        </div>
+    <footer id="contacto" className="relative px-5 sm:px-8 py-16 sm:py-20 bg-ink text-paper overflow-hidden">
+      {/* Cuadrícula decorativa de fondo */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage: `linear-gradient(#f5f2ea 1px, transparent 1px), linear-gradient(90deg, #f5f2ea 1px, transparent 1px)`,
+          backgroundSize: '40px 40px',
+        }}
+      />
 
-        <div className="font-body">
-          <h3 className="font-display font-bold text-lg mb-5">Contacto</h3>
+      <div className="mx-auto max-w-6xl relative">
+        <div className="grid md:grid-cols-[1.1fr_1fr] gap-12">
+          <div>
+            <img
+              src="/images/logo-servifosas.png"
+              alt="Servifosas Nahuelbuta"
+              className="h-16 w-auto bg-paper rounded-sm p-2"
+            />
+            <p className="font-body text-paper/70 mt-4 max-w-sm leading-relaxed">
+              Soluciones sanitarias eficientes y responsables para la Provincia de Arauco.
+            </p>
 
-          <div className="flex items-start gap-3 mb-3">
-            <MapPin size={18} className="text-amber mt-0.5 shrink-0" />
-            <span className="text-paper/80 text-sm">Cañete, Provincia de Arauco, Biobío</span>
+            {/* Línea divisoria decorativa */}
+            <div className="blueprint-line w-48 mt-6 opacity-30" />
+
+            <p className="font-mono text-xs text-paper/50 mt-6">
+              © {new Date().getFullYear()} Servifosas Nahuelbuta. Cañete, Región del Biobío.
+            </p>
           </div>
 
-          <div className="flex items-start gap-3 mb-3">
-            <Phone size={18} className="text-amber mt-0.5 shrink-0" />
-            <div className="flex flex-col gap-1">
-              {PHONES.map((p) => (
+          <div className="font-body">
+            <h3 className="font-display font-bold text-lg mb-5 flex items-center gap-2">
+              Contacto
+              <span className="w-2 h-2 rounded-full bg-amber animate-pulse-subtle" />
+            </h3>
+
+            <div className="space-y-4">
+              <div className="flex items-start gap-3 group">
+                <MapPin size={18} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                <span className="text-paper/80 text-sm">Cañete, Provincia de Arauco, Biobío</span>
+              </div>
+
+              <div className="flex items-start gap-3 group">
+                <Phone size={18} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                <div className="flex flex-col gap-1.5">
+                  {PHONES.map((p) => (
+                    <a
+                      key={p}
+                      href={`tel:${p.replace(/\s/g, "")}`}
+                      className="font-mono text-sm text-paper/80 hover:text-amber transition-colors"
+                    >
+                      {p}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 group">
+                <MessageCircle size={18} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
                 <a
-                  key={p}
-                  href={`tel:${p.replace(/\s/g, "")}`}
+                  href="https://wa.me/56993099113?text=Hola%2C%20quiero%20cotizar%20un%20servicio"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="font-mono text-sm text-paper/80 hover:text-amber transition-colors"
                 >
-                  {p}
+                  +569 93099113 (WhatsApp)
                 </a>
-              ))}
-            </div>
-          </div>
+              </div>
 
-          <div className="flex items-start gap-3">
-            <Mail size={18} className="text-amber mt-0.5 shrink-0" />
-            <a
-              href={`mailto:${EMAIL}`}
-              className="font-mono text-sm text-paper/80 hover:text-amber transition-colors break-all"
-            >
-              {EMAIL}
-            </a>
+              <div className="flex items-start gap-3 group">
+                <Mail size={18} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="font-mono text-sm text-paper/80 hover:text-amber transition-colors break-all"
+                >
+                  {EMAIL}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>

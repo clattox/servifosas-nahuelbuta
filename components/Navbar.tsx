@@ -32,14 +32,14 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto max-w-6xl px-5 sm:px-8 flex items-center justify-between h-16 sm:h-20">
-        <a href="#top" className="flex items-baseline gap-2 group">
-          <span className={`font-display font-extrabold text-lg sm:text-xl tracking-tight transition-colors duration-300 ${
+      <nav className="mx-auto max-w-6xl px-5 sm:px-8 flex items-center justify-between h-16 sm:h-20 gap-4">
+        <a href="#top" className="flex items-baseline gap-2 group shrink-0 max-w-[180px] sm:max-w-none">
+          <span className={`font-display font-extrabold text-lg sm:text-xl tracking-tight transition-colors duration-300 whitespace-nowrap ${
             scrolled ? "text-petrol group-hover:text-amber" : "text-paper group-hover:text-amber"
           }`}>
             SERVIFOSAS
           </span>
-          <span className={`font-mono text-[11px] sm:text-xs tracking-widest transition-colors duration-300 ${
+          <span className={`font-mono text-[11px] sm:text-xs tracking-widest transition-colors duration-300 whitespace-nowrap ${
             scrolled ? "text-forest" : "text-paper/70"
           }`}>
             NAHUELBUTA

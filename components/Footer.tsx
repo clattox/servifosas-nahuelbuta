@@ -22,6 +22,9 @@ export default function Footer() {
             <img
               src="/images/logo-servifosas.png"
               alt="Servifosas Nahuelbuta"
+              width={200}
+              height={64}
+              loading="lazy"
               className="h-16 w-auto bg-paper rounded-sm p-2"
             />
             <p className="font-body text-paper/70 mt-4 max-w-sm leading-relaxed">

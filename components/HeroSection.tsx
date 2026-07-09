@@ -64,6 +64,9 @@ export default function HeroSection() {
               <img
                 src="/images/logo-servifosas.png"
                 alt="Servifosas Nahuelbuta"
+                width={320}
+                height={128}
+                loading="eager"
                 className="h-28 sm:h-32 w-auto"
               />
             </div>
@@ -103,6 +106,9 @@ export default function HeroSection() {
               <img
                 src="/images/hero-bg.jpg"
                 alt="Camión limpia-fosas de Servifosas Nahuelbuta en terreno, realizando extracción"
+                width={600}
+                height={400}
+                loading="lazy"
                 className="w-full h-64 sm:h-72 lg:h-80 object-cover transition-transform duration-700 group-hover:scale-[1.03] filter blur-[1px] saturate-75 brightness-90"
               />
               {/* Overlay sutil en hover */}

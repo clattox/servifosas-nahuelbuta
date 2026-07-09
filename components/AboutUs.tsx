@@ -9,24 +9,28 @@ const VALUES = [
     title: "Accesibilidad",
     text: "Cobertura real en zonas urbanas y rurales de la provincia, sin dejar a nadie sin respuesta.",
     color: "border-amber",
+    iconColor: "text-amber",
   },
   {
     icon: ShieldCheck,
     title: "Compromiso",
     text: "Cumplimos los plazos acordados con cada cliente, obra o municipalidad.",
     color: "border-petrol-light",
+    iconColor: "text-petrol-light",
   },
   {
     icon: Compass,
     title: "Responsabilidad",
     text: "Cada extracción se traslada y dispone conforme a la normativa sanitaria vigente.",
     color: "border-forest-light",
+    iconColor: "text-forest-light",
   },
   {
     icon: Leaf,
     title: "Sostenibilidad",
     text: "Gestión de residuos orientada a proteger las cuencas y suelos de Nahuelbuta.",
     color: "border-amber",
+    iconColor: "text-amber",
   },
 ];
 
@@ -112,13 +116,13 @@ export default function AboutUs() {
           </RevealOnScroll>
 
           <div className="grid sm:grid-cols-2 gap-5">
-            {VALUES.map(({ icon: Icon, title, text, color }, i) => (
+            {VALUES.map(({ icon: Icon, title, text, color, iconColor }, i) => (
               <RevealOnScroll key={title}>
                 <div
                   className={`group rounded-sm bg-paper/5 border border-paper/15 p-6 hover:bg-paper/10 hover:shadow-lg hover:shadow-black/10 transition-all duration-500 h-full flex flex-col ${color}`}
                   style={{ transitionDelay: `${i * 100}ms` }}
                 >
-                  <Icon className="text-amber group-hover:scale-110 transition-transform duration-300" size={26} strokeWidth={1.75} />
+                  <Icon className={`${iconColor} group-hover:scale-110 transition-transform duration-300`} size={26} strokeWidth={1.75} />
                   <h3 className="font-display font-bold mt-4">{title}</h3>
                   <p className="text-paper/70 text-sm mt-2 leading-relaxed flex-1">{text}</p>
                 </div>

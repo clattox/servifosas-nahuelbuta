@@ -4,15 +4,16 @@
   /* ---- Paleta: inspirada en documentación técnica de infraestructura sanitaria,
      no en el azul-corporativo-gradiente genérico. ---- */
   --color-paper: #f5f2ea;
-  --color-paper-dim: #ece7d9;
+  --color-paper-dim: #e8e3d4;
   --color-ink: #16232a;
   --color-petrol: #1b3a4b;
   --color-petrol-light: #2e5468;
   --color-forest: #3f6b4c;
   --color-forest-light: #6b9a78;
   --color-amber: #d97a2b;
-  --color-concrete: #6b7280;
-  --color-concrete-light: #d8d3c4;
+  --color-amber-light: #f0a85c;
+  --color-concrete: #5a6068;
+  --color-concrete-light: #d0cbb8;
 
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -187,4 +188,9 @@ body {
 }
 .clip-diagonal-reverse {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%);
+}
+
+/* Hover color dinámico para tarjetas de servicio */
+.group:hover h3[style*="--hover-color"] {
+  color: var(--hover-color) !important;
 }

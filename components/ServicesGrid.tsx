@@ -12,6 +12,7 @@ const SERVICES = [
     accent: "border-petrol",
     bgAccent: "bg-petrol/5",
     iconBg: "bg-petrol/10",
+    iconColor: "text-petrol",
   },
   {
     code: "RUTA-RES",
@@ -21,6 +22,7 @@ const SERVICES = [
     accent: "border-forest",
     bgAccent: "bg-forest/5",
     iconBg: "bg-forest/10",
+    iconColor: "text-forest",
   },
   {
     code: "RUTA-ARR",
@@ -30,6 +32,7 @@ const SERVICES = [
     accent: "border-amber",
     bgAccent: "bg-amber/5",
     iconBg: "bg-amber/10",
+    iconColor: "text-amber",
   },
 ];
 
@@ -81,7 +84,9 @@ export default function ServicesGrid() {
         </RevealOnScroll>
 
         <div className="mt-14 grid md:grid-cols-3 gap-6">
-          {SERVICES.map(({ code, icon: Icon, title, text, accent, bgAccent, iconBg }, i) => (
+          {SERVICES.map(({ code, icon: Icon, title, text, accent, bgAccent, iconBg, iconColor }, i) => {
+            const hoverColor = iconColor === 'text-petrol' ? '#1b3a4b' : iconColor === 'text-forest' ? '#3f6b4c' : '#d97a2b';
+            return (
             <RevealOnScroll key={code}>
               <div
                 className={`group relative bg-white/60 border border-concrete-light/40 rounded-sm p-7 flex flex-col hover:shadow-xl hover:shadow-black/5 hover:border-concrete-light transition-all duration-500 hover:-translate-y-1 ${bgAccent}`}
@@ -94,10 +99,13 @@ export default function ServicesGrid() {
 
                 {/* Icono con fondo */}
                 <div className={`mt-4 w-12 h-12 ${iconBg} rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                  <Icon className="text-petrol" size={24} strokeWidth={1.6} />
+                  <Icon className={iconColor} size={24} strokeWidth={1.6} />
                 </div>
 
-                <h3 className="font-display font-bold text-xl mt-4 text-ink group-hover:text-petrol transition-colors duration-300">
+                <h3
+                  className="font-display font-bold text-xl mt-4 text-ink transition-colors duration-300"
+                  style={{ '--hover-color': hoverColor } as React.CSSProperties}
+                >
                   {title}
                 </h3>
                 <p className="font-body text-concrete text-sm mt-2.5 leading-relaxed flex-1">
@@ -108,7 +116,8 @@ export default function ServicesGrid() {
                 <div className={`mt-6 h-[2px] w-0 group-hover:w-full transition-all duration-500 rounded-full ${accent.replace('border-', 'bg-')}`} />
               </div>
             </RevealOnScroll>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

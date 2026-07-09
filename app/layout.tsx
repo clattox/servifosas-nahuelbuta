@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import { Archivo, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import "./globals.css";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-display-loaded",
+  display: "swap",
+});
+
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body-loaded",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono-loaded",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://servifosasnahuelbuta.cl"),
+  title: "Servifosas Nahuelbuta | Limpieza de Fosas y Soluciones Sanitarias en Cañete",
+  description:
+    "Empresa de la Provincia de Arauco con más de 10 años de experiencia en limpieza de fosas sépticas, gestión de residuos y arriendo de baños químicos. Resolución Sanitaria vigente y contrato con ESSBIO.",
+  keywords: [
+    "limpieza de fosas Cañete",
+    "extracción de fosas sépticas Arauco",
+    "arriendo de baños químicos Cañete",
+    "camión limpia fosas Biobío",
+    "gestión de residuos sanitarios",
+    "Servifosas Nahuelbuta",
+  ],
+  openGraph: {
+    title: "Servifosas Nahuelbuta | Soluciones sanitarias eficientes y responsables",
+    description:
+      "Limpieza de fosas, gestión de residuos y arriendo de baños químicos en la Provincia de Arauco. Más de 10 años de experiencia, resolución sanitaria vigente.",
+    locale: "es_CL",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es-CL">
+      <body
+        className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable} antialiased`}
+        style={
+          {
+            "--font-display": "var(--font-display-loaded)",
+            "--font-body": "var(--font-body-loaded)",
+            "--font-mono": "var(--font-mono-loaded)",
+          } as React.CSSProperties
+        }
+      >
+        {children}
+      </body>
+    </html>
+  );
+}

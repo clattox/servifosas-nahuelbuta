@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Paleta: inspirada en documentación técnica de infraestructura sanitaria,
+     no en el azul-corporativo-gradiente genérico. ---- */
+  --color-paper: #f5f2ea;
+  --color-paper-dim: #ece7d9;
+  --color-ink: #16232a;
+  --color-petrol: #1b3a4b;
+  --color-petrol-light: #2e5468;
+  --color-forest: #3f6b4c;
+  --color-forest-light: #6b9a78;
+  --color-amber: #d97a2b;
+  --color-concrete: #6b7280;
+  --color-concrete-light: #d8d3c4;
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Grano sutil de papel técnico sobre el fondo, evita el blanco plano */
+.paper-texture {
+  background-image: radial-gradient(var(--color-concrete-light) 0.6px, transparent 0.6px);
+  background-size: 18px 18px;
+}
+
+/* Línea de ruta punteada — elemento firma reutilizado en Hero / Servicios */
+.route-dash {
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+}
+
+.stamp-rotate {
+  transform: rotate(-6deg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+}

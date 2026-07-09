@@ -1,8 +1,20 @@
-const CLIENTS = [
+const INSTITUTIONS = [
   "Municipalidad de Cañete",
   "Municipalidad de Traiguén",
   "Municipalidad de Tirúa",
-  "Empresas constructoras de la zona",
+];
+
+const COMPANIES = [
+  "ECOPSA",
+  "PyL Constructora",
+  "Constructora Don Pedro",
+  "MINM Ingeniería y Construcción",
+  "SOSER",
+  "Enerco",
+  "Bitumix",
+  "Gevial",
+  "GyO Empresas",
+  "Propano",
 ];
 
 export default function TrustBadge() {
@@ -35,17 +47,31 @@ export default function TrustBadge() {
           </h2>
           <p className="font-body text-concrete mt-5 max-w-xl leading-relaxed">
             Contamos con Resolución Sanitaria emitida por el Ministerio de Salud y contrato
-            vigente con ESSBIO para la disposición de residuos en planta de tratamiento
-            autorizada. Trabajamos de forma directa con:
+            vigente con ESSBIO para la disposición de residuos en planta de tratamiento ubicada
+            en la comuna de Lebu. Trabajamos de forma directa con:
           </p>
 
-          <ul className="mt-6 grid sm:grid-cols-2 gap-3 font-body text-sm">
-            {CLIENTS.map((c) => (
+          <ul className="mt-6 grid sm:grid-cols-3 gap-3 font-body text-sm">
+            {INSTITUTIONS.map((c) => (
               <li
                 key={c}
                 className="flex items-center gap-2.5 border border-concrete-light rounded-sm px-4 py-3 text-ink/85"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-amber shrink-0" />
+                {c}
+              </li>
+            ))}
+          </ul>
+
+          <p className="font-mono text-[11px] tracking-widest text-concrete mt-8 mb-3">
+            EMPRESAS COLABORADORAS
+          </p>
+          <ul className="flex flex-wrap gap-2 font-body text-sm">
+            {COMPANIES.map((c) => (
+              <li
+                key={c}
+                className="border border-concrete-light rounded-full px-4 py-1.5 text-ink/75"
+              >
                 {c}
               </li>
             ))}

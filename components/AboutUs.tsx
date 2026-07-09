@@ -45,15 +45,15 @@ export default function AboutUs() {
             <div className="border-l-2 border-amber pl-4">
               <h3 className="font-display font-bold text-lg">Misión</h3>
               <p className="text-paper/75 text-sm mt-1.5 leading-relaxed">
-                Entregar soluciones sanitarias eficientes y responsables que protejan la salud de
-                las familias y el entorno natural de la Provincia de Arauco.
+                Entregar soluciones sanitarias eficientes y responsables, mediante un servicio de
+                calidad y prácticas sostenibles.
               </p>
             </div>
             <div className="border-l-2 border-forest-light pl-4">
               <h3 className="font-display font-bold text-lg">Visión</h3>
               <p className="text-paper/75 text-sm mt-1.5 leading-relaxed">
-                Ser la empresa de referencia en soluciones sanitarias del Biobío, reconocida por su
-                cumplimiento normativo y su cercanía con cada comunidad.
+                Ser reconocidos a nivel nacional como una empresa líder en soluciones sanitarias,
+                destacando por un servicio cercano, responsable y de calidad.
               </p>
             </div>
           </div>

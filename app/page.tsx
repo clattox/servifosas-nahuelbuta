@@ -4,6 +4,7 @@ import AboutUs from "@/components/AboutUs";
 import ServicesGrid from "@/components/ServicesGrid";
 import FleetAndEquipment from "@/components/FleetAndEquipment";
 import TrustBadge from "@/components/TrustBadge";
+import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <ServicesGrid />
       <FleetAndEquipment />
       <TrustBadge />
+      <Experience />
       <Footer />
     </main>
   );

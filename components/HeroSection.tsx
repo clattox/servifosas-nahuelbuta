@@ -68,9 +68,6 @@ export default function HeroSection() {
               />
             </div>
 
-            <span className="font-mono text-xs tracking-widest text-forest border border-forest/40 rounded-sm px-3 py-1 animate-fade-up">
-              PROVINCIA DE ARAUCO · REGIÓN DEL BIOBÍO
-            </span>
 
             <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-ink animate-fade-up">
               Limpieza de fosas y soluciones sanitarias,{" "}
@@ -100,24 +97,17 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Figura tipo ficha técnica: foto real de terreno, con marco y rótulo */}
+          {/* Figura: foto de terreno con filtro atmosférico */}
           <figure className="border border-concrete-light bg-white/40 p-2.5 animate-scale-in">
             <div className="relative overflow-hidden group">
               <img
                 src="/images/hero-bg.jpg"
                 alt="Camión limpia-fosas de Servifosas Nahuelbuta en terreno, realizando extracción"
-                className="w-full h-64 sm:h-72 lg:h-80 object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                className="w-full h-64 sm:h-72 lg:h-80 object-cover transition-transform duration-700 group-hover:scale-[1.03] filter blur-[1px] saturate-75 brightness-90"
               />
-              <span className="absolute top-0 left-0 bg-petrol text-paper font-mono text-[10px] tracking-widest px-2.5 py-1">
-                REGISTRO EN TERRENO
-              </span>
               {/* Overlay sutil en hover */}
               <div className="absolute inset-0 bg-petrol/0 group-hover:bg-petrol/5 transition-colors duration-500" />
             </div>
-            <figcaption className="font-mono text-[11px] tracking-widest text-concrete px-1 pt-2.5 flex items-center justify-between">
-              <span>CAÑETE — PROVINCIA DE ARAUCO</span>
-              <span className="w-2 h-2 rounded-full bg-forest animate-pulse-subtle" />
-            </figcaption>
           </figure>
         </div>
 

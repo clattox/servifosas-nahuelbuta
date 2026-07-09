@@ -40,18 +40,22 @@ export default function Navbar() {
             SERVIFOSAS
           </span>
           <span className={`font-mono text-[11px] sm:text-xs tracking-widest transition-colors duration-300 whitespace-nowrap ${
-            scrolled ? "text-forest" : "text-paper/70"
+            scrolled ? "text-forest" : "text-white"
           }`}>
             NAHUELBUTA
           </span>
         </a>
 
-        <ul className="hidden md:flex items-center gap-8 font-body text-sm text-ink/80">
+        <ul className={`hidden md:flex items-center gap-8 font-body text-sm ${
+          scrolled ? "text-ink/80" : "text-white font-semibold"
+        }`}>
           {LINKS.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="relative py-1 hover:text-petrol transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-amber after:transition-all after:duration-300 hover:after:w-full"
+                className={`relative py-1 transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-amber after:transition-all after:duration-300 hover:after:w-full ${
+                  scrolled ? "hover:text-petrol" : "hover:text-white/80"
+                }`}
               >
                 {l.label}
               </a>

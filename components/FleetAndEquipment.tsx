@@ -56,7 +56,7 @@ function RevealOnScroll({ children, className = "" }: { children: React.ReactNod
 
 export default function FleetAndEquipment() {
   return (
-    <section id="flota" className="relative px-5 sm:px-8 py-20 sm:py-28 bg-paper-dim overflow-hidden">
+    <section id="flota" className="relative px-5 sm:px-8 py-16 sm:py-20 bg-paper-dim overflow-hidden">
       {/* Elemento decorativo - cuadrícula tipo plano técnico */}
       <div className="absolute inset-0 opacity-[0.02] pointer-events-none"
         style={{

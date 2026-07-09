@@ -8,7 +8,7 @@ const SERVICES = [
     code: "RUTA-FOSA",
     icon: Truck,
     title: "Limpieza de fosas",
-    text: "Extracción y traslado seguro de residuos hasta planta de tratamiento autorizada.",
+    text: "Extracción de aguas servidas desde fosas sépticas, contenedores o almacenadores, y traslado hacia planta de tratamiento para su disposición final.",
     accent: "border-petrol",
     bgAccent: "bg-petrol/5",
     iconBg: "bg-petrol/10",
@@ -26,7 +26,7 @@ const SERVICES = [
     code: "RUTA-ARR",
     icon: DoorOpen,
     title: "Arriendo de baños químicos",
-    text: "Unidades estándar para obras, parcelas, eventos y faenas, con mantención incluida.",
+    text: "Unidades estándar con o sin lavamanos para obras de construcción, faenas forestales, eventos, parcelas, industrias, proyectos agrícolas y otras actividades temporales. Mantención incluida.",
     accent: "border-amber",
     bgAccent: "bg-amber/5",
     iconBg: "bg-amber/10",
@@ -68,7 +68,7 @@ function RevealOnScroll({ children, className = "" }: { children: React.ReactNod
 
 export default function ServicesGrid() {
   return (
-    <section id="servicios" className="relative px-5 sm:px-8 py-20 sm:py-28 overflow-hidden">
+    <section id="servicios" className="relative px-5 sm:px-8 py-16 sm:py-20 overflow-hidden">
       {/* Línea decorativa de plano */}
       <div className="absolute top-0 left-0 right-0 blueprint-line" />
 

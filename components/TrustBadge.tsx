@@ -57,7 +57,7 @@ function RevealOnScroll({ children, className = "" }: { children: React.ReactNod
 
 export default function TrustBadge() {
   return (
-    <section id="confianza" className="relative px-5 sm:px-8 py-20 sm:py-28 overflow-hidden">
+    <section id="confianza" className="relative px-5 sm:px-8 py-16 sm:py-20 overflow-hidden">
       {/* Fondo con textura más marcada */}
       <div className="absolute inset-0 paper-texture" />
 
@@ -75,7 +75,7 @@ export default function TrustBadge() {
 
       <div className="mx-auto max-w-6xl relative">
         <div className="grid lg:grid-cols-[auto_1fr] gap-14 items-center">
-          {/* Sello + logos oficiales */}
+          {/* Sello — sin logos rotos */}
           <RevealOnScroll className="flex flex-col items-center lg:items-start gap-6 shrink-0">
             {/* Sello rediseñado - más impactante */}
             <div className="group relative w-48 h-48 sm:w-56 sm:h-56">
@@ -100,23 +100,6 @@ export default function TrustBadge() {
                 </span>
               </div>
             </div>
-
-            <div className="flex items-center gap-4">
-              <div className="border border-concrete-light bg-white p-2 hover:border-petrol/30 transition-colors duration-300">
-                <img
-                  src="/images/logo-salud-biobio.png"
-                  alt="Servicio de Salud Biobío, Ministerio de Salud"
-                  className="h-14 w-auto"
-                />
-              </div>
-              <div className="border border-concrete-light bg-white p-2 hover:border-petrol/30 transition-colors duration-300">
-                <img
-                  src="/images/logo-essbio.png"
-                  alt="ESSBIO"
-                  className="h-14 w-auto"
-                />
-              </div>
-            </div>
           </RevealOnScroll>
 
           <div>
@@ -128,9 +111,10 @@ export default function TrustBadge() {
                 Operamos con permisos formales y contrato vigente con ESSBIO
               </h2>
               <p className="font-body text-concrete mt-5 max-w-xl leading-relaxed">
-                Contamos con Resolución Sanitaria emitida por el Ministerio de Salud y contrato
-                vigente con ESSBIO para la disposición de residuos en planta de tratamiento ubicada
-                en la comuna de Lebu. Trabajamos de forma directa con:
+                Contamos con Resolución Sanitaria vigente para el manejo de residuos líquidos,
+                emitida por el Ministerio de Salud, y contrato vigente con ESSBIO para la
+                disposición de residuos en planta de tratamiento ubicada en la comuna de Lebu.
+                Trabajamos de forma directa con:
               </p>
             </RevealOnScroll>
 

@@ -56,7 +56,7 @@ function RevealOnScroll({ children, className = "" }: { children: React.ReactNod
 
 export default function Experience() {
   return (
-    <section id="experiencia" className="relative px-5 sm:px-8 py-20 sm:py-28 bg-paper-dim overflow-hidden">
+    <section id="experiencia" className="relative px-5 sm:px-8 py-16 sm:py-20 bg-paper-dim overflow-hidden">
       {/* Línea decorativa */}
       <div className="absolute top-0 left-0 right-0 blueprint-line" />
 

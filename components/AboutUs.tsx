@@ -65,7 +65,7 @@ function RevealOnScroll({ children, className = "" }: { children: React.ReactNod
 
 export default function AboutUs() {
   return (
-    <section id="nosotros" className="relative px-5 sm:px-8 py-20 sm:py-28 bg-petrol text-paper overflow-hidden">
+    <section id="nosotros" className="relative px-5 sm:px-8 py-16 sm:py-20 bg-petrol text-paper overflow-hidden">
       {/* Elemento decorativo de fondo - círculos concéntricos tipo plano */}
       <div className="absolute -bottom-32 -right-32 w-96 h-96 opacity-[0.03] pointer-events-none">
         <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">

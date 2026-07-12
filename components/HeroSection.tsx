@@ -53,8 +53,8 @@ export default function HeroSection() {
           </h1>
 
           <p
-            className="font-body text-lg sm:text-xl text-white/80 mt-6 max-w-xl leading-relaxed animate-fade-up"
-            style={{ animationDelay: "200ms", animationDuration: "600ms" }}
+            className="font-body text-lg sm:text-xl text-white/90 mt-6 max-w-xl leading-relaxed animate-fade-up"
+            style={{ animationDelay: "200ms", animationDuration: "600ms", textShadow: "0 1px 3px rgba(0,0,0,0.5)" }}
           >
             Soluciones sanitarias confiables para hogares, empresas y faenas en la Provincia de Arauco.
           </p>
@@ -87,11 +87,11 @@ export default function HeroSection() {
       {/* Tarjetas de prueba social — glassmorphism sutil */}
       <div className="relative z-10 pb-6 sm:pb-8 lg:pb-10 px-5 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-6xl w-full">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {BENEFITS.map((item, i) => (
               <div
                 key={item.title}
-                className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-lg p-5 animate-fade-up"
+                className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-lg p-5 animate-fade-up hover:bg-white/20 hover:border-white/25 transition-all duration-300"
                 style={{
                   animationDelay: `${500 + i * 100}ms`,
                   animationDuration: "600ms",

@@ -36,16 +36,10 @@ export default function HeroSection() {
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-8">
         <div className="mx-auto max-w-4xl w-full flex flex-col items-center text-center">
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-6xl tracking-tight text-paper animate-fade-up text-balance mt-6 sm:mt-8" style={{ animationDelay: '150ms' }}>
-            Limpieza de fosas, arriendo de baños químicos y soluciones sanitarias,{" "}
-            <span className="text-amber relative inline-block">
-              hechas para durar.
-              <span className="absolute -bottom-1 left-0 w-full h-[3px] bg-amber/60 rounded-full" />
-            </span>
+            <span className="block">Limpieza de fosas y soluciones sanitarias,</span>
+            <span className="block text-amber mt-1 sm:mt-2">arriendo de baños químicos</span>
+            <span className="block text-xl sm:text-2xl lg:text-3xl font-bold mt-2 sm:mt-3 text-paper/90">en la Provincia de Arauco.</span>
           </h1>
-
-          <p className="font-body text-base sm:text-lg lg:text-xl text-paper/80 max-w-xl animate-fade-up mt-4 sm:mt-6" style={{ animationDelay: '300ms' }}>
-            Soluciones sanitarias eficientes y responsables en la Provincia de Arauco.
-          </p>
 
           {/* Botones CTA: apilados en mobile, fila en desktop */}
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-6 sm:pt-8 w-full sm:w-auto animate-fade-up" style={{ animationDelay: '450ms' }}>

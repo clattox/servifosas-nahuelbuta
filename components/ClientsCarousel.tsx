@@ -18,9 +18,9 @@ const LOGOS = [
 
 export default function ClientsCarousel() {
   return (
-    <section className="relative py-16 sm:py-20 px-5 sm:px-8 bg-white border-y border-concrete-light overflow-hidden">
+    <section className="relative py-12 sm:py-16 px-5 sm:px-8 bg-ink overflow-hidden">
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono text-xs tracking-widest text-forest text-center mb-10">
+        <p className="font-mono text-xs tracking-widest text-paper/60 text-center mb-10">
           EMPRESAS Y MUNICIPIOS QUE CONFÍAN EN NOSOTROS
         </p>
 
@@ -35,7 +35,7 @@ export default function ClientsCarousel() {
                 <img
                   src={logo.src}
                   alt={logo.alt}
-                  className="h-14 sm:h-16 w-auto object-contain"
+                  className="h-8 sm:h-10 md:h-12 w-auto object-contain brightness-0 invert opacity-60 hover:opacity-100 transition-all duration-300"
                   loading="lazy"
                 />
               </div>

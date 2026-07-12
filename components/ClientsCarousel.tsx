@@ -25,7 +25,7 @@ export default function ClientsCarousel() {
         </p>
 
         <div className="relative w-full overflow-hidden" style={{ maskImage: "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)" }}>
-          <div className="flex gap-12 sm:gap-16 items-center carousel-track">
+          <div className="flex gap-14 sm:gap-20 items-center carousel-track">
             {/* Dos copias para efecto infinito */}
             {[...LOGOS, ...LOGOS].map((logo, i) => (
               <div
@@ -35,7 +35,7 @@ export default function ClientsCarousel() {
                 <img
                   src={logo.src}
                   alt={logo.alt}
-                  className="h-8 sm:h-10 md:h-12 w-auto object-contain opacity-80 hover:opacity-100 transition-all duration-300"
+                  className="h-12 sm:h-14 md:h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-all duration-300"
                   loading="lazy"
                 />
               </div>

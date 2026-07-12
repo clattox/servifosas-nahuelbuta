@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const PHOTOS = [
   { src: "/images/hero-camion-lago.jpg", alt: "Camión NQR 919 en terreno, Provincia de Arauco" },
@@ -43,6 +43,19 @@ function RevealOnScroll({ children, className = "" }: { children: React.ReactNod
 }
 
 export default function Gallery() {
+  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
+
+  const close = useCallback(() => setLightbox(null), []);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [lightbox, close]);
+
   return (
     <section id="galeria" className="relative px-5 sm:px-8 py-16 sm:py-20 bg-paper overflow-hidden">
       <div className="mx-auto max-w-6xl relative">
@@ -60,8 +73,9 @@ export default function Gallery() {
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           {PHOTOS.map((photo, i) => (
             <RevealOnScroll key={photo.src}>
-              <div
-                className="group relative overflow-hidden rounded-sm border border-concrete-light bg-paper-dim"
+              <button
+                onClick={() => setLightbox(photo)}
+                className="group relative overflow-hidden rounded-sm border border-concrete-light bg-paper-dim w-full text-left cursor-pointer"
                 style={{ transitionDelay: `${i * 100}ms` }}
               >
                 <div className="aspect-[4/3] overflow-hidden">
@@ -75,11 +89,36 @@ export default function Gallery() {
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent p-4 pt-12 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                   <p className="text-paper text-sm font-body leading-tight">{photo.alt}</p>
                 </div>
-              </div>
+              </button>
             </RevealOnScroll>
           ))}
         </div>
       </div>
+
+      {/* Lightbox */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4 sm:p-8 transition-opacity duration-300"
+          onClick={close}
+        >
+          <button
+            onClick={close}
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center text-white/80 hover:text-white transition-colors z-10"
+            aria-label="Cerrar"
+          >
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+          <img
+            src={lightbox.src}
+            alt={lightbox.alt}
+            className="max-h-screen max-w-screen object-contain rounded-sm shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </section>
   );
 }

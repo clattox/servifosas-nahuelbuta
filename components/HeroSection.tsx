@@ -38,7 +38,6 @@ export default function HeroSection() {
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-6xl tracking-tight text-paper animate-fade-up text-balance mt-6 sm:mt-8" style={{ animationDelay: '150ms' }}>
             <span className="block">Limpieza de fosas y soluciones sanitarias,</span>
             <span className="block text-amber mt-1 sm:mt-2">arriendo de baños químicos</span>
-            <span className="block text-xl sm:text-2xl lg:text-3xl font-bold mt-2 sm:mt-3 text-paper/90">en la Provincia de Arauco.</span>
           </h1>
 
           {/* Botones CTA: apilados en mobile, fila en desktop */}

@@ -18,21 +18,23 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-ink/70" />
       </div>
 
+      {/* Logo protagonista — dentro del flujo del Hero, debajo del Navbar fijo */}
+      <div className="relative z-10 pt-24 sm:pt-28 flex justify-center px-5 sm:px-8">
+        <div className="animate-fade-up" style={{ animationDelay: '0ms' }}>
+          <img
+            src="/images/logo-servifosas.png"
+            alt="Servifosas Nahuelbuta"
+            width={320}
+            height={128}
+            loading="eager"
+            className="h-16 sm:h-28 lg:h-32 w-auto brightness-0 invert"
+          />
+        </div>
+      </div>
+
       {/* Contenido principal centrado */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-8">
         <div className="mx-auto max-w-4xl w-full flex flex-col items-center text-center">
-          {/* Logo más pequeño en mobile */}
-          <div className="animate-fade-up" style={{ animationDelay: '0ms' }}>
-            <img
-              src="/images/logo-servifosas.png"
-              alt="Servifosas Nahuelbuta"
-              width={320}
-              height={128}
-              loading="eager"
-              className="h-16 sm:h-28 lg:h-32 w-auto brightness-0 invert"
-            />
-          </div>
-
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-6xl tracking-tight text-paper animate-fade-up text-balance mt-6 sm:mt-8" style={{ animationDelay: '150ms' }}>
             Limpieza de fosas y soluciones sanitarias,{" "}
             <span className="text-amber relative inline-block">

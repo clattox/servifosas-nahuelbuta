@@ -41,7 +41,7 @@ export default function HeroSection() {
           </h1>
 
           {/* Botones CTA: apilados en mobile, fila en desktop */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-6 sm:pt-8 w-full sm:w-auto animate-fade-up" style={{ animationDelay: '450ms' }}>
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 pt-6 sm:pt-8 w-full sm:w-auto animate-fade-up" style={{ animationDelay: '450ms' }}>
             <a
               href="https://wa.me/56993099113?text=Hola,%20quiero%20cotizar%20un%20servicio"
               target="_blank"

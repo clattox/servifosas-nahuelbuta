@@ -1,19 +1,19 @@
 "use client";
 
-const CLIENTS = [
-  "Municipalidad de Cañete",
-  "Municipalidad de Traiguén",
-  "Municipalidad de Tirúa",
-  "ECOPSA",
-  "PyL Constructora",
-  "Constructora Don Pedro",
-  "MINM Ingeniería",
-  "SOSER",
-  "Enerco",
-  "Bitumix",
-  "Gevial",
-  "GyO Empresas",
-  "Propano",
+const LOGOS = [
+  { src: "/images/clientes/ecopsa.png", alt: "ECOPSA" },
+  { src: "/images/clientes/muni-traiguen.png", alt: "Municipalidad de Traiguén" },
+  { src: "/images/clientes/pyl.png", alt: "PyL Constructora" },
+  { src: "/images/clientes/don-pedro.png", alt: "Constructora Don Pedro" },
+  { src: "/images/clientes/minm.png", alt: "MINM Ingeniería" },
+  { src: "/images/clientes/soser.jpg", alt: "SOSER" },
+  { src: "/images/clientes/enerco.jpg", alt: "Enerco" },
+  { src: "/images/clientes/bitumix.png", alt: "Bitumix" },
+  { src: "/images/clientes/gevial.png", alt: "Gevial" },
+  { src: "/images/clientes/gyo.png", alt: "GyO Empresas" },
+  { src: "/images/clientes/propano.png", alt: "Propano" },
+  { src: "/images/clientes/muni-canete.png", alt: "Municipalidad de Cañete" },
+  { src: "/images/clientes/muni-tirua.png", alt: "Municipalidad de Tirúa" },
 ];
 
 export default function ClientsCarousel() {
@@ -25,16 +25,20 @@ export default function ClientsCarousel() {
         </p>
 
         <div className="relative w-full overflow-hidden" style={{ maskImage: "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)" }}>
-          <div className="flex gap-12 sm:gap-16 items-center whitespace-nowrap carousel-track">
+          <div className="flex gap-12 sm:gap-16 items-center carousel-track">
             {/* Dos copias para efecto infinito */}
-            {[...CLIENTS, ...CLIENTS].map((name, i) => (
-              <span
-                key={`${name}-${i}`}
-                className="font-display font-bold text-sm sm:text-base text-ink/70 shrink-0"
+            {[...LOGOS, ...LOGOS].map((logo, i) => (
+              <div
+                key={`${logo.alt}-${i}`}
+                className="shrink-0 flex items-center"
               >
-                {name}
-                <span className="inline-block mx-12 sm:mx-16 text-amber/50">·</span>
-              </span>
+                <img
+                  src={logo.src}
+                  alt={logo.alt}
+                  className="h-10 w-auto object-contain"
+                  loading="lazy"
+                />
+              </div>
             ))}
           </div>
         </div>

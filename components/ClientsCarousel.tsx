@@ -25,19 +25,21 @@ export default function ClientsCarousel() {
         </p>
 
         <div className="relative w-full overflow-hidden" style={{ maskImage: "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)" }}>
-          <div className="flex gap-12 sm:gap-16 items-center carousel-track">
+          <div className="flex gap-8 sm:gap-12 items-center carousel-track">
             {/* Dos copias para efecto infinito */}
             {[...LOGOS, ...LOGOS].map((logo, i) => (
               <div
                 key={`${logo.alt}-${i}`}
-                className="shrink-0 flex items-center"
+                className="shrink-0"
               >
-                <img
-                  src={logo.src}
-                  alt={logo.alt}
-                  className="h-10 w-auto object-contain"
-                  loading="lazy"
-                />
+                <div className="bg-white rounded-sm px-4 py-2 shadow-sm flex items-center justify-center h-14 sm:h-16">
+                  <img
+                    src={logo.src}
+                    alt={logo.alt}
+                    className="h-10 sm:h-12 w-auto object-contain"
+                    loading="lazy"
+                  />
+                </div>
               </div>
             ))}
           </div>

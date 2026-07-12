@@ -35,7 +35,7 @@ export default function ClientsCarousel() {
                 <img
                   src={logo.src}
                   alt={logo.alt}
-                  className="h-8 sm:h-10 md:h-12 w-auto object-contain brightness-0 invert opacity-60 hover:opacity-100 transition-all duration-300"
+                  className="h-8 sm:h-10 md:h-12 w-auto object-contain opacity-80 hover:opacity-100 transition-all duration-300"
                   loading="lazy"
                 />
               </div>

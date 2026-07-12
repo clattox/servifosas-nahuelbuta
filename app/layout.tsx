@@ -62,6 +62,29 @@ export default function RootLayout({
           } as React.CSSProperties
         }
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              "name": "Servifosas Nahuelbuta",
+              "description": "Limpieza de fosas sépticas, arriendo de baños químicos y soluciones sanitarias en la Provincia de Arauco",
+              "url": "https://servifosas-nahuelbuta.vercel.app",
+              "telephone": ["+56993099113", "+56988965383", "+56984518395"],
+              "email": "servifosas.nahuelbuta@gmail.com",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Cañete",
+                "addressRegion": "Biobío",
+                "addressCountry": "CL"
+              },
+              "areaServed": ["Cañete", "Contulmo", "Tirúa", "Lebu", "Los Álamos", "Arauco", "Curanilahue"],
+              "serviceType": ["Limpieza de fosas sépticas", "Arriendo de baños químicos", "Gestión de residuos sanitarios"],
+              "openingHours": "Mo-Sa 08:00-19:00"
+            }),
+          }}
+        />
         {children}
       </body>
     </html>

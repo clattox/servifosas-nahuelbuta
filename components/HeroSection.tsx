@@ -59,6 +59,13 @@ export default function HeroSection() {
             Limpieza de fosas sépticas, arriendo de baños químicos y atención rápida para hogares, empresas y faenas.
           </p>
 
+          <p
+            className="font-mono text-sm sm:text-base tracking-wide text-white/70 mt-4 animate-fade-up"
+            style={{ animationDelay: "300ms", animationDuration: "600ms" }}
+          >
+            Limpieza de fosas · Arriendo de baños químicos · Emergencias sanitarias
+          </p>
+
           {/* Botones */}
           <div
             className="flex flex-col sm:flex-row gap-4 mt-8 sm:mt-10 w-full sm:w-auto animate-fade-up"

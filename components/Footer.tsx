@@ -4,6 +4,7 @@ import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 
 const PHONES = ["+569 93099113", "+569 88965383", "+569 84518395"];
 const EMAIL = "servifosas.nahuelbuta@gmail.com";
+const COMUNAS = ["Cañete", "Contulmo", "Tirúa", "Lebu", "Los Álamos", "Arauco", "Curanilahue"];
 
 export default function Footer() {
   return (
@@ -51,54 +52,66 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="font-body text-center md:text-left">
-            <h3 className="font-display font-bold text-lg mb-5 flex items-center gap-2 justify-center md:justify-start">
-              Contacto
-              <span className="w-2 h-2 rounded-full bg-amber animate-pulse-subtle" />
-            </h3>
+          <div className="font-body text-center md:text-left space-y-10">
+            <div>
+              <h3 className="font-display font-bold text-lg mb-5 flex items-center gap-2 justify-center md:justify-start">
+                Contacto
+                <span className="w-2 h-2 rounded-full bg-amber animate-pulse-subtle" />
+              </h3>
 
-            <div className="space-y-4">
-              <div className="flex items-start gap-3 group justify-center md:justify-start">
-                <MapPin size={18} strokeWidth={1.6} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
-                <span className="text-paper/80 text-sm">Cañete, Provincia de Arauco, Biobío</span>
-              </div>
+              <div className="space-y-4">
+                <div className="flex items-start gap-3 group justify-center md:justify-start">
+                  <MapPin size={18} strokeWidth={1.6} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                  <span className="text-paper/80 text-sm">Cañete, Provincia de Arauco, Biobío</span>
+                </div>
 
-              <div className="flex items-start gap-3 group justify-center md:justify-start">
-                <Phone size={18} strokeWidth={1.6} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
-                <div className="flex flex-col gap-1.5">
-                  {PHONES.map((p) => (
-                    <a
-                      key={p}
-                      href={`tel:${p.replace(/\s/g, "")}`}
-                      className="font-mono text-sm text-paper/80 hover:text-amber transition-colors"
-                    >
-                      {p}
-                    </a>
-                  ))}
+                <div className="flex items-start gap-3 group justify-center md:justify-start">
+                  <Phone size={18} strokeWidth={1.6} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                  <div className="flex flex-col gap-1.5">
+                    {PHONES.map((p) => (
+                      <a
+                        key={p}
+                        href={`tel:${p.replace(/\s/g, "")}`}
+                        className="font-mono text-sm text-paper/80 hover:text-amber transition-colors"
+                      >
+                        {p}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 group justify-center md:justify-start">
+                  <MessageCircle size={18} strokeWidth={1.6} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                  <a
+                    href="https://wa.me/56993099113?text=Hola%2C%20quiero%20cotizar%20un%20servicio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-sm text-paper/80 hover:text-amber transition-colors"
+                  >
+                    +569 93099113 (WhatsApp)
+                  </a>
+                </div>
+
+                <div className="flex items-start gap-3 group justify-center md:justify-start">
+                  <Mail size={18} strokeWidth={1.6} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="font-mono text-sm text-paper/80 hover:text-amber transition-colors break-all"
+                  >
+                    {EMAIL}
+                  </a>
                 </div>
               </div>
+            </div>
 
-              <div className="flex items-start gap-3 group justify-center md:justify-start">
-                <MessageCircle size={18} strokeWidth={1.6} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
-                <a
-                  href="https://wa.me/56993099113?text=Hola%2C%20quiero%20cotizar%20un%20servicio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-sm text-paper/80 hover:text-amber transition-colors"
-                >
-                  +569 93099113 (WhatsApp)
-                </a>
-              </div>
-
-              <div className="flex items-start gap-3 group justify-center md:justify-start">
-                <Mail size={18} strokeWidth={1.6} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="font-mono text-sm text-paper/80 hover:text-amber transition-colors break-all"
-                >
-                  {EMAIL}
-                </a>
-              </div>
+            {/* Cobertura */}
+            <div>
+              <h3 className="font-display font-bold text-sm mb-3 text-center md:text-left">
+                Cobertura
+              </h3>
+              <p className="font-body text-sm text-paper/60 leading-relaxed">
+                {COMUNAS.join(" · ")}
+              </p>
             </div>
           </div>
         </div>

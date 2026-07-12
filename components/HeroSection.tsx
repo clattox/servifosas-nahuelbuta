@@ -47,23 +47,16 @@ export default function HeroSection() {
             className="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.05] tracking-tight animate-fade-up text-balance"
             style={{ animationDuration: "600ms" }}
           >
-            <span className="block">Cuando la limpieza</span>
-            <span className="block">sanitaria no puede</span>
-            <span className="block text-amber mt-1">esperar.</span>
+            <span className="block">Limpieza de fosas y</span>
+            <span className="block text-amber mt-1">arriendo de baños químicos</span>
+            <span className="block text-2xl sm:text-3xl mt-2 sm:mt-3">cuando no puede esperar.</span>
           </h1>
 
           <p
             className="font-body text-lg sm:text-xl text-white/80 mt-6 max-w-xl leading-relaxed animate-fade-up"
             style={{ animationDelay: "200ms", animationDuration: "600ms" }}
           >
-            Limpieza de fosas sépticas, arriendo de baños químicos y atención rápida para hogares, empresas y faenas.
-          </p>
-
-          <p
-            className="font-mono text-sm sm:text-base tracking-wide text-white/70 mt-4 animate-fade-up"
-            style={{ animationDelay: "300ms", animationDuration: "600ms" }}
-          >
-            Limpieza de fosas · Arriendo de baños químicos · Emergencias sanitarias
+            Soluciones sanitarias confiables para hogares, empresas y faenas en la Provincia de Arauco.
           </p>
 
           {/* Botones */}

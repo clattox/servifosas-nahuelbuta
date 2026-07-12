@@ -36,7 +36,7 @@ export default function HeroSection() {
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 sm:px-8">
         <div className="mx-auto max-w-4xl w-full flex flex-col items-center text-center">
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-6xl tracking-tight text-paper animate-fade-up text-balance mt-6 sm:mt-8" style={{ animationDelay: '150ms' }}>
-            Limpieza de fosas y soluciones sanitarias,{" "}
+            Limpieza de fosas, arriendo de baños químicos y soluciones sanitarias,{" "}
             <span className="text-amber relative inline-block">
               hechas para durar.
               <span className="absolute -bottom-1 left-0 w-full h-[3px] bg-amber/60 rounded-full" />

@@ -3,6 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import ClientsCarousel from "@/components/ClientsCarousel";
 import AboutUs from "@/components/AboutUs";
 import ServicesGrid from "@/components/ServicesGrid";
+import BanosQuimicos from "@/components/BanosQuimicos";
 import FleetAndEquipment from "@/components/FleetAndEquipment";
 import TrustBadge from "@/components/TrustBadge";
 import Experience from "@/components/Experience";
@@ -18,6 +19,7 @@ export default function Home() {
       <ClientsCarousel />
       <AboutUs />
       <ServicesGrid />
+      <BanosQuimicos />
       <FleetAndEquipment />
       <TrustBadge />
       <Experience />

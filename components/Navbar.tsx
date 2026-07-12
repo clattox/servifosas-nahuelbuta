@@ -6,6 +6,7 @@ import { Menu, X, Phone } from "lucide-react";
 const LINKS = [
   { href: "#nosotros", label: "Nosotros" },
   { href: "#servicios", label: "Servicios" },
+  { href: "#banos-quimicos", label: "Baños Químicos" },
   { href: "#flota", label: "Flota" },
   { href: "#confianza", label: "Confianza" },
   { href: "#experiencia", label: "Experiencia" },

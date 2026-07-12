@@ -5,6 +5,17 @@ import { Truck, Recycle, DoorOpen } from "lucide-react";
 
 const SERVICES = [
   {
+    code: "RUTA-ARR",
+    icon: DoorOpen,
+    title: "Arriendo de baños químicos",
+    text: "Baños químicos portátiles estándar, con o sin lavamanos. Disponibles para obras de construcción, faenas forestales, eventos, parcelas, industrias y proyectos agrícolas. Incluye mantención periódica.",
+    accent: "border-amber",
+    bgAccent: "bg-amber/5",
+    iconBg: "bg-amber/10",
+    iconColor: "text-amber",
+    featured: true,
+  },
+  {
     code: "RUTA-FOSA",
     icon: Truck,
     title: "Limpieza de fosas",
@@ -23,16 +34,6 @@ const SERVICES = [
     bgAccent: "bg-forest/5",
     iconBg: "bg-forest/10",
     iconColor: "text-forest",
-  },
-  {
-    code: "RUTA-ARR",
-    icon: DoorOpen,
-    title: "Arriendo de baños químicos",
-    text: "Unidades estándar con o sin lavamanos para obras de construcción, faenas forestales, eventos, parcelas, industrias, proyectos agrícolas y otras actividades temporales. Mantención incluida.",
-    accent: "border-amber",
-    bgAccent: "bg-amber/5",
-    iconBg: "bg-amber/10",
-    iconColor: "text-amber",
   },
 ];
 
@@ -84,36 +85,44 @@ export default function ServicesGrid() {
         </RevealOnScroll>
 
         <div className="mt-16 grid md:grid-cols-3 gap-8">
-          {SERVICES.map(({ code, icon: Icon, title, text, accent, bgAccent, iconBg, iconColor }, i) => {
+          {SERVICES.map(({ code, icon: Icon, title, text, accent, bgAccent, iconBg, iconColor, featured }, i) => {
             const hoverColor = iconColor === 'text-petrol' ? '#1b3a4b' : iconColor === 'text-forest' ? '#3f6b4c' : '#d97a2b';
             return (
             <RevealOnScroll key={code}>
               <div
-                className={`group relative bg-white/70 border border-concrete-light/40 rounded-sm p-8 flex flex-col hover:shadow-xl hover:shadow-black/5 hover:border-concrete-light transition-all duration-500 hover:-translate-y-1 ${bgAccent}`}
+                className={`group relative bg-white/70 border border-concrete-light/40 rounded-sm p-8 flex flex-col hover:shadow-xl hover:shadow-black/5 hover:border-concrete-light transition-all duration-500 hover:-translate-y-1 ${bgAccent} ${featured ? 'md:col-span-2 md:flex-row md:items-center md:gap-8 md:p-10' : ''}`}
                 style={{ transitionDelay: `${i * 150}ms` }}
               >
+                {featured && (
+                  <span className="absolute -top-2.5 right-4 font-mono text-[10px] tracking-widest bg-amber text-white px-3 py-1 rounded-sm shadow-sm">
+                    MÁS SOLICITADO
+                  </span>
+                )}
+
                 {/* Código de ruta */}
                 <span className="font-mono text-[11px] tracking-widest text-concrete/60 group-hover:text-concrete transition-colors duration-300">
                   {code}
                 </span>
 
                 {/* Icono con fondo */}
-                <div className={`mt-4 w-12 h-12 ${iconBg} rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                <div className={`mt-4 w-12 h-12 ${iconBg} rounded-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300 ${featured ? 'md:mt-0 md:shrink-0' : ''}`}>
                   <Icon className={iconColor} size={24} strokeWidth={1.6} />
                 </div>
 
-                <h3
-                  className="font-display font-bold text-xl mt-4 text-ink transition-colors duration-300"
-                  style={{ '--hover-color': hoverColor } as React.CSSProperties}
-                >
-                  {title}
-                </h3>
-                <p className="font-body text-concrete text-sm mt-2.5 leading-relaxed flex-1">
-                  {text}
-                </p>
+                <div className={featured ? 'md:flex-1' : ''}>
+                  <h3
+                    className="font-display font-bold text-xl mt-4 text-ink transition-colors duration-300"
+                    style={{ '--hover-color': hoverColor } as React.CSSProperties}
+                  >
+                    {title}
+                  </h3>
+                  <p className="font-body text-concrete text-sm mt-2.5 leading-relaxed flex-1">
+                    {text}
+                  </p>
 
-                {/* Línea decorativa inferior que se revela en hover */}
-                <div className={`mt-6 h-[2px] w-0 group-hover:w-full transition-all duration-500 rounded-full ${accent.replace('border-', 'bg-')}`} />
+                  {/* Línea decorativa inferior que se revela en hover */}
+                  <div className={`mt-6 h-[2px] w-0 group-hover:w-full transition-all duration-500 rounded-full ${accent.replace('border-', 'bg-')}`} />
+                </div>
               </div>
             </RevealOnScroll>
             );

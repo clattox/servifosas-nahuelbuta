@@ -54,7 +54,7 @@ export default function Navbar() {
         {/* Logo solo texto */}
         <a href="#top" className="shrink-0">
           <span
-            className={`font-display font-bold text-xl tracking-tight transition-colors duration-300 ${
+            className={`font-display font-bold text-base sm:text-xl tracking-tight transition-colors duration-300 ${
               scrolled ? "text-ink" : "text-white"
             }`}
           >

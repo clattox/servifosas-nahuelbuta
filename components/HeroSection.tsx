@@ -41,15 +41,15 @@ export default function HeroSection() {
       </div>
 
       {/* Contenido principal — alineado a la izquierda */}
-      <div className="relative z-10 flex-1 flex flex-col items-start justify-center px-5 sm:px-8 lg:px-12">
+      <div className="relative z-10 flex-1 flex flex-col items-start justify-center px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32">
         <div className="mx-auto max-w-6xl w-full">
           <h1
-            className="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.05] tracking-tight animate-fade-up text-balance"
+            className="font-display font-bold text-3xl sm:text-4xl lg:text-6xl text-white leading-[1.05] tracking-tight animate-fade-up text-balance"
             style={{ animationDuration: "600ms" }}
           >
             <span className="block">Limpieza de fosas y</span>
             <span className="block text-amber mt-1">arriendo de baños químicos</span>
-            <span className="block text-2xl sm:text-3xl mt-2 sm:mt-3">cuando no puede esperar.</span>
+            <span className="block text-xl sm:text-2xl lg:text-3xl mt-2 sm:mt-3">cuando no puede esperar.</span>
           </h1>
 
           <p

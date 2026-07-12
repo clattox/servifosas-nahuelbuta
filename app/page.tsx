@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import RouteDiagram from "@/components/RouteDiagram";
+import ClientsCarousel from "@/components/ClientsCarousel";
 import AboutUs from "@/components/AboutUs";
 import ServicesGrid from "@/components/ServicesGrid";
 import FleetAndEquipment from "@/components/FleetAndEquipment";
@@ -15,11 +15,7 @@ export default function Home() {
     <main>
       <Navbar />
       <HeroSection />
-      <section className="bg-paper py-16 sm:py-20 px-5 sm:px-8">
-        <div className="mx-auto max-w-6xl">
-          <RouteDiagram className="w-full min-w-[560px] h-auto" />
-        </div>
-      </section>
+      <ClientsCarousel />
       <AboutUs />
       <ServicesGrid />
       <FleetAndEquipment />

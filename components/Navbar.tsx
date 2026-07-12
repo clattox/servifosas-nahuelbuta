@@ -83,7 +83,7 @@ export default function Navbar() {
             className="inline-flex items-center gap-2 text-concrete hover:text-petrol transition-colors font-mono text-xs"
             aria-label="Llamar al +569 93099113"
           >
-            <Phone size={14} strokeWidth={1.5} />
+            <Phone size={14} strokeWidth={1.6} />
             +569 93099113
           </a>
           <a
@@ -126,7 +126,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-2 py-2 text-concrete font-mono text-sm"
               >
-                <Phone size={14} strokeWidth={1.5} />
+                <Phone size={14} strokeWidth={1.6} />
                 +569 93099113
               </a>
             </li>

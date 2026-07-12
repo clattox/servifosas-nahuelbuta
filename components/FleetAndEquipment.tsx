@@ -96,8 +96,8 @@ export default function FleetAndEquipment() {
                   <div className="absolute inset-0 bg-gradient-to-t from-paper/60 to-transparent" />
                 </div>
                 <div className="p-6 sm:p-8">
-                  <div className="w-12 h-12 bg-petrol/5 rounded-sm flex items-center justify-center group-hover:bg-petrol/10 transition-colors duration-300">
-                    <Gauge className="text-petrol group-hover:scale-110 transition-transform duration-300" size={24} strokeWidth={1.6} />
+                  <div className="w-12 h-12 bg-petrol/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <Gauge className="text-petrol" size={24} strokeWidth={1.6} />
                   </div>
                   <p className="font-mono text-3xl text-petrol mt-4 tracking-tight group-hover:text-amber transition-colors duration-300">
                     {f.capacity}

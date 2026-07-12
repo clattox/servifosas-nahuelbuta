@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { HardHat, TreePine, PartyPopper, Wheat, Factory, Tent } from "lucide-react";
 
 const USE_CASES = [
-  { emoji: "🏗️", title: "Obras de construcción" },
-  { emoji: "🌲", title: "Faenas forestales" },
-  { emoji: "🎪", title: "Eventos y celebraciones" },
-  { emoji: "🌾", title: "Parcelas y agricultura" },
-  { emoji: "🏭", title: "Industrias" },
-  { emoji: "🏕️", title: "Campamentos y faenas remotas" },
+  { icon: HardHat, title: "Obras de construcción" },
+  { icon: TreePine, title: "Faenas forestales" },
+  { icon: PartyPopper, title: "Eventos y celebraciones" },
+  { icon: Wheat, title: "Parcelas y agricultura" },
+  { icon: Factory, title: "Industrias" },
+  { icon: Tent, title: "Campamentos y faenas remotas" },
 ];
 
 const FEATURES = [
@@ -80,7 +81,9 @@ export default function BanosQuimicos() {
           {USE_CASES.map((uc) => (
             <RevealOnScroll key={uc.title}>
               <div className="bg-paper border border-concrete-light rounded-sm p-5 sm:p-6 text-center hover:border-amber/30 hover:shadow-md transition-all duration-300">
-                <span className="text-2xl sm:text-3xl block">{uc.emoji}</span>
+                <div className="w-12 h-12 bg-amber/10 rounded-full flex items-center justify-center mx-auto">
+                  <uc.icon className="text-amber" size={24} strokeWidth={1.6} />
+                </div>
                 <p className="font-display font-bold text-sm sm:text-base text-ink mt-3 leading-snug">
                   {uc.title}
                 </p>

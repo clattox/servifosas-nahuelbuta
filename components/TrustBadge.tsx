@@ -80,12 +80,12 @@ export default function TrustBadge() {
           <RevealOnScroll className="flex flex-col items-center shrink-0">
             <div className="group relative w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56">
               {/* Anillo exterior */}
-              <div className="absolute inset-0 rounded-full border-2 border-dashed border-petrol group-hover:border-amber transition-colors duration-500 animate-[spin_30s_linear_infinite]" />
+              <div className="absolute inset-0 rounded-full border-2 border-dashed border-petrol group-hover:border-amber transition-colors duration-500 animate-[stamp-spin_30s_linear_infinite]" />
               {/* Anillo interior */}
               <div className="absolute inset-3 rounded-full border border-petrol/30" />
               {/* Contenido del sello */}
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-                <Shield className="text-amber mb-2" size={28} strokeWidth={1.5} />
+                <Shield className="text-amber mb-2" size={28} strokeWidth={1.6} />
                 <span className="font-mono text-[10px] tracking-[0.2em] text-petrol">
                   RESOLUCIÓN SANITARIA
                 </span>

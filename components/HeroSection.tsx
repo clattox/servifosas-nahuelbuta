@@ -20,14 +20,14 @@ export default function HeroSection() {
 
       {/* Logo protagonista — dentro del flujo del Hero, debajo del Navbar fijo */}
       <div className="relative z-10 pt-24 sm:pt-28 flex justify-center px-5 sm:px-8">
-        <div className="animate-fade-up" style={{ animationDelay: '0ms' }}>
+        <div className="animate-fade-up bg-white/90 rounded-sm p-2 sm:p-3" style={{ animationDelay: '0ms' }}>
           <img
             src="/images/logo-servifosas.png"
             alt="Servifosas Nahuelbuta"
             width={320}
             height={128}
             loading="eager"
-            className="h-16 sm:h-28 lg:h-32 w-auto brightness-0 invert"
+            className="h-16 sm:h-28 lg:h-32 w-auto"
           />
         </div>
       </div>

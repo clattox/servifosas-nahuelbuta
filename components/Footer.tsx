@@ -59,12 +59,12 @@ export default function Footer() {
 
             <div className="space-y-4">
               <div className="flex items-start gap-3 group justify-center md:justify-start">
-                <MapPin size={18} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                <MapPin size={18} strokeWidth={1.6} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
                 <span className="text-paper/80 text-sm">Cañete, Provincia de Arauco, Biobío</span>
               </div>
 
               <div className="flex items-start gap-3 group justify-center md:justify-start">
-                <Phone size={18} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                <Phone size={18} strokeWidth={1.6} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
                 <div className="flex flex-col gap-1.5">
                   {PHONES.map((p) => (
                     <a
@@ -79,7 +79,7 @@ export default function Footer() {
               </div>
 
               <div className="flex items-start gap-3 group justify-center md:justify-start">
-                <MessageCircle size={18} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                <MessageCircle size={18} strokeWidth={1.6} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
                 <a
                   href="https://wa.me/56993099113?text=Hola%2C%20quiero%20cotizar%20un%20servicio"
                   target="_blank"
@@ -91,7 +91,7 @@ export default function Footer() {
               </div>
 
               <div className="flex items-start gap-3 group justify-center md:justify-start">
-                <Mail size={18} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                <Mail size={18} strokeWidth={1.6} className="text-amber mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300" />
                 <a
                   href={`mailto:${EMAIL}`}
                   className="font-mono text-sm text-paper/80 hover:text-amber transition-colors break-all"

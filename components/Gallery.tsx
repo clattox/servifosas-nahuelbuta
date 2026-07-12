@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { X } from "lucide-react";
 
 const PHOTOS = [
   { src: "/images/hero-camion-lago.jpg", alt: "Camión NQR 919 en terreno, Provincia de Arauco" },
@@ -106,10 +107,7 @@ export default function Gallery() {
             className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 flex items-center justify-center text-white/80 hover:text-white transition-colors z-10"
             aria-label="Cerrar"
           >
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
+            <X size={24} strokeWidth={1.6} />
           </button>
           <img
             src={lightbox.src}

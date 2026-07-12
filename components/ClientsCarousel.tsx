@@ -46,17 +46,8 @@ export default function ClientsCarousel() {
 
       <style jsx>{`
         .carousel-track {
-          animation: scroll 30s linear infinite;
+          animation: carousel-scroll 30s linear infinite;
           width: fit-content;
-        }
-
-        @keyframes scroll {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
         }
 
         @media (prefers-reduced-motion: reduce) {

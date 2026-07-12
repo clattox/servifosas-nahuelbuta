@@ -75,8 +75,8 @@ export default function Experience() {
                 className="group bg-paper border border-concrete-light rounded-sm p-8 hover:border-forest/30 hover:shadow-lg hover:shadow-black/5 transition-all duration-500 hover:-translate-y-1"
                 style={{ transitionDelay: `${i * 150}ms` }}
               >
-                <div className="w-12 h-12 bg-forest/5 rounded-sm flex items-center justify-center group-hover:bg-forest/10 transition-colors duration-300">
-                  <Icon className="text-forest group-hover:scale-110 transition-transform duration-300" size={24} strokeWidth={1.6} />
+                <div className="w-12 h-12 bg-forest/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <Icon className="text-forest" size={24} strokeWidth={1.6} />
                 </div>
                 <h3 className="font-display font-bold text-lg mt-4 text-ink group-hover:text-forest transition-colors duration-300">{title}</h3>
                 <p className="font-body text-concrete text-sm mt-2.5 leading-relaxed">{text}</p>

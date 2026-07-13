@@ -51,29 +51,31 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto max-w-6xl px-5 sm:px-8 flex items-center justify-between h-16 sm:h-20 gap-4">
-        {/* Logo */}
-        <a href="#top" className="shrink-0">
-          <Image
-            src="/images/logo-servifosas.png"
-            alt="Servifosas Nahuelbuta"
-            width={400}
-            height={235}
-            className={`h-8 sm:h-10 w-auto transition-[filter] duration-300 ${
-              scrolled
-                ? ""
-                : "drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
-            }`}
-            priority
-          />
-        </a>
+      <nav className="mx-auto max-w-6xl px-5 sm:px-8 flex items-center justify-between h-18 sm:h-22 gap-4">
+        {/* Logo + menú agrupados */}
+        <div className="flex items-center gap-8 sm:gap-12">
+          {/* Logo */}
+          <a href="#top" className="shrink-0">
+            <Image
+              src="/images/logo-servifosas.png"
+              alt="Servifosas Nahuelbuta"
+              width={400}
+              height={235}
+              className={`h-10 sm:h-14 w-auto transition-[filter] duration-300 ${
+                scrolled
+                  ? ""
+                  : "drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
+              }`}
+              priority
+            />
+          </a>
 
-        {/* Enlaces desktop */}
-        <ul
-          className={`hidden md:flex items-center gap-8 sm:gap-10 font-body text-sm ${
-            scrolled ? "text-ink/80" : "text-white/90"
-          }`}
-        >
+          {/* Enlaces desktop */}
+          <ul
+            className={`hidden md:flex items-center gap-8 sm:gap-10 font-body text-sm ${
+              scrolled ? "text-ink/80" : "text-white/90"
+            }`}
+          >
           {NAV_LINKS.map((link) =>
             link.dropdown ? (
               <li
@@ -126,7 +128,8 @@ export default function Navbar() {
               </li>
             )
           )}
-        </ul>
+          </ul>
+        </div>
 
         {/* Teléfono + Cotizar desktop */}
         <div className="hidden md:flex items-center gap-6">

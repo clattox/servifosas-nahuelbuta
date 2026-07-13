@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 
 const NAV_LINKS = [
@@ -51,22 +52,20 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto max-w-6xl px-5 sm:px-8 flex items-center justify-between h-16 sm:h-20 gap-4">
-        {/* Logo solo texto */}
+        {/* Logo */}
         <a href="#top" className="shrink-0">
-          <span
-            className={`font-display font-bold text-base sm:text-xl tracking-tight transition-colors duration-300 ${
-              scrolled ? "text-ink" : "text-white"
+          <Image
+            src="/images/logo-servifosas.png"
+            alt="Servifosas Nahuelbuta"
+            width={400}
+            height={235}
+            className={`h-8 sm:h-10 w-auto transition-[filter] duration-300 ${
+              scrolled
+                ? ""
+                : "drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
             }`}
-          >
-            SERVIFOSAS
-            <span
-              className={`font-mono text-[10px] tracking-widest ml-1.5 transition-colors duration-300 ${
-                scrolled ? "text-forest" : "text-white/70"
-              }`}
-            >
-              NAHUELBUTA
-            </span>
-          </span>
+            priority
+          />
         </a>
 
         {/* Enlaces desktop */}

@@ -46,6 +46,12 @@ export default function Footer() {
               >
                 Política de Privacidad
               </a>
+              <button
+                onClick={() => { localStorage.removeItem('cookie-consent'); localStorage.removeItem('cookie-analytics'); window.location.reload(); }}
+                className="font-mono text-xs text-paper/40 hover:text-paper/70 transition-colors"
+              >
+                Configurar cookies
+              </button>
             </div>
             <p className="font-mono text-xs text-paper/40 mt-2 text-center md:text-left">
               Diseñado y desarrollado por{" "}

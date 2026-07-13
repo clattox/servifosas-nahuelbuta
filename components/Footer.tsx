@@ -39,6 +39,14 @@ export default function Footer() {
             <p className="font-mono text-xs text-paper/50 mt-6">
               © {new Date().getFullYear()} Servifosas Nahuelbuta. Cañete, Región del Biobío.
             </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 justify-center md:justify-start">
+              <a
+                href="/privacidad"
+                className="font-mono text-xs text-paper/40 hover:text-amber transition-colors underline underline-offset-2"
+              >
+                Política de Privacidad
+              </a>
+            </div>
             <p className="font-mono text-xs text-paper/40 mt-2 text-center md:text-left">
               Diseñado y desarrollado por{" "}
               <a

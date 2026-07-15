@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 
 const PHONES = ["+569 93099113", "+569 88965383", "+569 84518395"];
@@ -21,13 +22,13 @@ export default function Footer() {
         {/* 1 columna en mobile, 2 en desktop */}
         <div className="flex flex-col md:grid md:grid-cols-[1.1fr_1fr] gap-10 md:gap-12">
           <div className="text-center md:text-left">
-            <img
+            <Image
               src="/images/logo-servifosas.png"
               alt="Servifosas Nahuelbuta"
               width={200}
               height={64}
-              loading="lazy"
               className="h-16 w-auto bg-paper rounded-sm p-2 mx-auto md:mx-0"
+              style={{ width: "auto", height: "4rem" }}
             />
             <p className="font-body text-paper/70 mt-4 max-w-sm leading-relaxed mx-auto md:mx-0">
               Soluciones sanitarias eficientes y responsables para la Provincia de Arauco.

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { Gauge } from "lucide-react";
 
@@ -9,12 +10,16 @@ const FLEET = [
     capacity: "1 m³",
     use: "Camión limpia-fosas para obras, faenas y contratos de mayor volumen.",
     image: "/images/flota-patio.jpg",
+    w: 1080,
+    h: 1920,
   },
   {
     model: "Chevrolet NQR 919",
     capacity: "5 m³",
     use: "Ideal para parcelas, viviendas y arriendos puntuales de baños químicos.",
     image: "/images/hero-camion-lago.jpg",
+    w: 1920,
+    h: 1212,
   },
 ];
 
@@ -87,11 +92,12 @@ export default function FleetAndEquipment() {
               >
                 {/* Foto del camión */}
                 <div className="relative h-40 sm:h-48 overflow-hidden">
-                  <img
+                  <Image
                     src={f.image}
                     alt={`${f.model} de Servifosas Nahuelbuta`}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
+                    fill
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-paper/60 to-transparent" />
                 </div>

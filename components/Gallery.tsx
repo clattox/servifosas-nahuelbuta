@@ -1,18 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const PHOTOS = [
-  { src: "/images/hero-camion-lago.jpg", alt: "Camión NQR 919 en terreno, Provincia de Arauco" },
-  { src: "/images/camion-perfil-editado.jpg", alt: "Camión limpia-fosas Servifosas Nahuelbuta de perfil" },
-  { src: "/images/camion-frente-editado.jpg", alt: "Camión limpia-fosas visto desde el frente" },
-  { src: "/images/flota-patio.jpg", alt: "Flota completa Servifosas Nahuelbuta" },
-  { src: "/images/estanque-detalle.jpg", alt: "Estanque de extracción de aguas servidas" },
-  { src: "/images/banos-marca-editado.jpg", alt: "Baños químicos portátiles Servifosas Nahuelbuta con marca" },
-  { src: "/images/banos-vista-general-2-editado.jpg", alt: "Vista general de baños químicos portátiles en terreno" },
-  { src: "/images/banos-primerplano-1-editado.jpg", alt: "Primer plano de baño químico portátil" },
-  { src: "/images/banos-primerplano-2-editado.jpg", alt: "Detalle de baño químico portátil Servifosas" },
+  { src: "/images/hero-camion-lago.jpg", alt: "Camión NQR 919 en terreno, Provincia de Arauco", w: 1920, h: 1212 },
+  { src: "/images/camion-perfil-editado.jpg", alt: "Camión limpia-fosas Servifosas Nahuelbuta de perfil", w: 1920, h: 994 },
+  { src: "/images/camion-frente-editado.jpg", alt: "Camión limpia-fosas visto desde el frente", w: 1636, h: 1920 },
+  { src: "/images/flota-patio.jpg", alt: "Flota completa Servifosas Nahuelbuta", w: 1080, h: 1920 },
+  { src: "/images/estanque-detalle.jpg", alt: "Estanque de extracción de aguas servidas", w: 1920, h: 1080 },
+  { src: "/images/banos-marca-editado.jpg", alt: "Baños químicos portátiles Servifosas Nahuelbuta con marca", w: 720, h: 538 },
+  { src: "/images/banos-vista-general-2-editado.jpg", alt: "Vista general de baños químicos portátiles en terreno", w: 1280, h: 317 },
+  { src: "/images/banos-primerplano-1-editado.jpg", alt: "Primer plano de baño químico portátil", w: 720, h: 448 },
+  { src: "/images/banos-primerplano-2-editado.jpg", alt: "Detalle de baño químico portátil Servifosas", w: 720, h: 461 },
 ];
 
 function useScrollReveal() {
@@ -234,12 +235,13 @@ export default function Gallery() {
                 }}
                 aria-label={`Ampliar imagen: ${photo.alt}`}
               >
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img
+                <div className="aspect-[4/3] overflow-hidden relative">
+                  <Image
                     src={photo.src}
                     alt={photo.alt}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 640px) 93vw, (max-width: 1024px) 46vw, 31vw"
                   />
                 </div>
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent p-4 pt-12 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
@@ -297,11 +299,14 @@ export default function Gallery() {
             <ChevronRight size={28} strokeWidth={1.6} />
           </button>
 
-          <img
+          <Image
             src={PHOTOS[lightboxIndex].src}
             alt={PHOTOS[lightboxIndex].alt}
-            className="max-h-screen max-w-screen object-contain rounded-sm shadow-2xl"
+            width={PHOTOS[lightboxIndex].w}
+            height={PHOTOS[lightboxIndex].h}
+            className="max-h-screen max-w-screen object-contain rounded-sm shadow-2xl h-auto w-auto"
             onClick={(e) => e.stopPropagation()}
+            sizes="100vw"
           />
 
           {/* Contador */}

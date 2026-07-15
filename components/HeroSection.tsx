@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { MessageCircle, Phone, Shield, FileCheck, Droplets, MapPin } from "lucide-react";
 
 const BENEFITS = [
@@ -30,11 +31,13 @@ export default function HeroSection() {
     <section id="top" className="relative min-h-screen flex flex-col">
       {/* Foto de fondo a pantalla completa */}
       <div className="absolute inset-0">
-        <img
+        <Image
           src="/images/hero-camion-lago.jpg"
           alt="Camión NQR 919 de Servifosas Nahuelbuta frente al lago, Provincia de Arauco"
-          className="w-full h-full object-cover object-center"
-          loading="eager"
+          fill
+          className="object-cover object-center"
+          priority
+          sizes="100vw"
         />
         {/* Degradado suave de abajo hacia arriba — el paisaje sigue visible */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />

@@ -1,13 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const PHOTOS = [
   { src: "/images/hero-camion-lago.jpg", alt: "Camión NQR 919 en terreno, Provincia de Arauco" },
-  { src: "/images/camion-en-calle.jpg", alt: "Servicio de limpieza de fosas en calle" },
+  { src: "/images/camion-perfil-editado.jpg", alt: "Camión limpia-fosas Servifosas Nahuelbuta de perfil" },
+  { src: "/images/camion-frente-editado.jpg", alt: "Camión limpia-fosas visto desde el frente" },
   { src: "/images/flota-patio.jpg", alt: "Flota completa Servifosas Nahuelbuta" },
   { src: "/images/estanque-detalle.jpg", alt: "Estanque de extracción de aguas servidas" },
+  { src: "/images/banos-marca-editado.jpg", alt: "Baños químicos portátiles Servifosas Nahuelbuta con marca" },
+  { src: "/images/banos-vista-general-2-editado.jpg", alt: "Vista general de baños químicos portátiles en terreno" },
+  { src: "/images/banos-primerplano-1-editado.jpg", alt: "Primer plano de baño químico portátil" },
+  { src: "/images/banos-primerplano-2-editado.jpg", alt: "Detalle de baño químico portátil Servifosas" },
 ];
 
 function useScrollReveal() {
@@ -43,19 +48,152 @@ function RevealOnScroll({ children, className = "" }: { children: React.ReactNod
   );
 }
 
+/** Returns visible slides count for a given viewport width. */
+function getVisibleCount(width: number): number {
+  if (width < 640) return 1;
+  if (width < 1024) return 2;
+  return 3;
+}
+
+/** Returns the peek fraction (portion of next slide visible) for mobile. */
+function getPeekFraction(width: number): number {
+  return width < 640 ? 0.07 : 0;
+}
+
 export default function Gallery() {
-  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [activeDot, setActiveDot] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(3);
+  const [peek, setPeek] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const autoPlayRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const touchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const close = useCallback(() => setLightbox(null), []);
+  const close = useCallback(() => setLightboxIndex(null), []);
 
+  // Responsive breakpoints
   useEffect(() => {
-    if (!lightbox) return;
+    const update = () => {
+      setVisibleCount(getVisibleCount(window.innerWidth));
+      setPeek(getPeekFraction(window.innerWidth));
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  // Lightbox keyboard navigation
+  useEffect(() => {
+    if (lightboxIndex === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") {
+        setLightboxIndex((prev) => (prev !== null ? (prev - 1 + PHOTOS.length) % PHOTOS.length : null));
+      }
+      if (e.key === "ArrowRight") {
+        setLightboxIndex((prev) => (prev !== null ? (prev + 1) % PHOTOS.length : null));
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [lightbox, close]);
+  }, [lightboxIndex, close]);
+
+  // Track scroll position to update active dot
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const handleScroll = () => {
+      const itemWidth = container.clientWidth / visibleCount;
+      const step = itemWidth + 16;
+      const idx = Math.round(container.scrollLeft / step);
+      setActiveDot(Math.min(idx, PHOTOS.length - 1));
+    };
+
+    container.addEventListener("scroll", handleScroll, { passive: true });
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, [visibleCount]);
+
+  // Auto-play: scroll the carousel
+  const scrollNext = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const itemWidth = container.clientWidth / visibleCount;
+    const step = itemWidth + 16;
+    const maxScroll = container.scrollWidth - container.clientWidth;
+    const nextScroll = Math.min(container.scrollLeft + step, maxScroll);
+
+    if (nextScroll >= maxScroll) {
+      container.scrollTo({ left: maxScroll, behavior: "smooth" });
+      setTimeout(() => {
+        container.scrollTo({ left: 0, behavior: "instant" });
+      }, 600);
+    } else {
+      container.scrollTo({ left: nextScroll, behavior: "smooth" });
+    }
+  }, [visibleCount]);
+
+  // Set up auto-play interval
+  useEffect(() => {
+    if (isPaused) {
+      if (autoPlayRef.current) clearInterval(autoPlayRef.current);
+      return;
+    }
+
+    autoPlayRef.current = setInterval(scrollNext, 3200);
+
+    return () => {
+      if (autoPlayRef.current) clearInterval(autoPlayRef.current);
+    };
+  }, [isPaused, scrollNext]);
+
+  // Clean up touch timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (touchTimeoutRef.current) clearTimeout(touchTimeoutRef.current);
+    };
+  }, []);
+
+  const handleMouseEnter = () => setIsPaused(true);
+  const handleMouseLeave = () => setIsPaused(false);
+
+  const handleTouchStart = () => {
+    setIsPaused(true);
+    if (touchTimeoutRef.current) clearTimeout(touchTimeoutRef.current);
+  };
+
+  const handleTouchEnd = () => {
+    if (touchTimeoutRef.current) clearTimeout(touchTimeoutRef.current);
+    touchTimeoutRef.current = setTimeout(() => {
+      setIsPaused(false);
+    }, 3000);
+  };
+
+  const openLightbox = (index: number) => setLightboxIndex(index);
+
+  const lightboxPrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setLightboxIndex((prev) => (prev !== null ? (prev - 1 + PHOTOS.length) % PHOTOS.length : null));
+  };
+
+  const lightboxNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setLightboxIndex((prev) => (prev !== null ? (prev + 1) % PHOTOS.length : null));
+  };
+
+  const scrollToDot = (index: number) => {
+    const container = containerRef.current;
+    if (!container) return;
+    const itemWidth = container.clientWidth / visibleCount;
+    const step = itemWidth + 16;
+    container.scrollTo({ left: index * step, behavior: "smooth" });
+  };
+
+  // Calculate item width: on mobile, show 1 item + small peek of next
+  const itemWidthPct = (100 - peek * 100) / visibleCount;
+  const gapPx = 16;
 
   return (
     <section id="galeria" className="relative px-5 sm:px-8 py-16 sm:py-20 bg-paper overflow-hidden">
@@ -70,14 +208,31 @@ export default function Gallery() {
           </p>
         </RevealOnScroll>
 
-        {/* 1 columna en mobile, 2 en tablet/desktop */}
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-          {PHOTOS.map((photo, i) => (
-            <RevealOnScroll key={photo.src}>
+        {/* Carrusel */}
+        <div
+          className="relative mt-12"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {/* Contenedor con scroll-snap */}
+          <div
+            ref={containerRef}
+            className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth
+                       [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          >
+            {PHOTOS.map((photo, i) => (
               <button
-                onClick={() => setLightbox(photo)}
-                className="group relative overflow-hidden rounded-sm border border-concrete-light bg-paper-dim w-full text-left cursor-pointer"
-                style={{ transitionDelay: `${i * 100}ms` }}
+                key={photo.src}
+                onClick={() => openLightbox(i)}
+                className="group relative overflow-hidden rounded-sm border border-concrete-light bg-paper-dim
+                           shrink-0 snap-start cursor-pointer text-left
+                           focus-visible:outline-2 focus-visible:outline-amber focus-visible:outline-offset-2"
+                style={{
+                  width: `calc(${itemWidthPct}% - ${(gapPx * (visibleCount - 1)) / visibleCount}px)`,
+                }}
+                aria-label={`Ampliar imagen: ${photo.alt}`}
               >
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
@@ -91,13 +246,27 @@ export default function Gallery() {
                   <p className="text-paper text-sm font-body leading-tight">{photo.alt}</p>
                 </div>
               </button>
-            </RevealOnScroll>
-          ))}
+            ))}
+          </div>
+
+          {/* Indicadores de página */}
+          <div className="flex justify-center gap-2 mt-6">
+            {PHOTOS.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => scrollToDot(i)}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                  i === activeDot ? "bg-amber w-4" : "bg-concrete-light hover:bg-concrete"
+                }`}
+                aria-label={`Ir a imagen ${i + 1}`}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Lightbox */}
-      {lightbox && (
+      {lightboxIndex !== null && (
         <div
           className="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4 sm:p-8 transition-opacity duration-300"
           onClick={close}
@@ -109,12 +278,36 @@ export default function Gallery() {
           >
             <X size={24} strokeWidth={1.6} />
           </button>
+
+          {/* Flecha anterior */}
+          <button
+            onClick={lightboxPrev}
+            className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-white/60 hover:text-white transition-colors z-10 bg-black/20 hover:bg-black/40 rounded-full"
+            aria-label="Imagen anterior"
+          >
+            <ChevronLeft size={28} strokeWidth={1.6} />
+          </button>
+
+          {/* Flecha siguiente */}
+          <button
+            onClick={lightboxNext}
+            className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-white/60 hover:text-white transition-colors z-10 bg-black/20 hover:bg-black/40 rounded-full"
+            aria-label="Imagen siguiente"
+          >
+            <ChevronRight size={28} strokeWidth={1.6} />
+          </button>
+
           <img
-            src={lightbox.src}
-            alt={lightbox.alt}
+            src={PHOTOS[lightboxIndex].src}
+            alt={PHOTOS[lightboxIndex].alt}
             className="max-h-screen max-w-screen object-contain rounded-sm shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           />
+
+          {/* Contador */}
+          <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 font-mono text-xs text-white/60 bg-black/40 px-3 py-1 rounded-full">
+            {lightboxIndex + 1} / {PHOTOS.length}
+          </div>
         </div>
       )}
     </section>

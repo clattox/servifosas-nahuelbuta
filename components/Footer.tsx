@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 
 const PHONES = ["+569 93099113", "+569 88965383", "+569 84518395"];
-const EMAIL = "servifosas.nahuelbuta@gmail.com";
+const EMAIL = "contacto@servifosasnb.cl";
 const COMUNAS = ["Cañete", "Contulmo", "Tirúa", "Lebu", "Los Álamos", "Arauco", "Curanilahue"];
 
 export default function Footer() {

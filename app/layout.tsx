@@ -73,7 +73,7 @@ export default function RootLayout({
               "description": "Limpieza de fosas sépticas, arriendo de baños químicos y soluciones sanitarias en la Provincia de Arauco",
               "url": "https://servifosas-nahuelbuta.vercel.app",
               "telephone": ["+56993099113", "+56988965383", "+56984518395"],
-              "email": "servifosas.nahuelbuta@gmail.com",
+              "email": "contacto@servifosasnb.cl",
               "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Cañete",

@@ -24,8 +24,8 @@ export default function PrivacidadPage() {
               <p>Cañete, Provincia de Arauco, Región del Biobío, Chile</p>
               <p>
                 Correo:{" "}
-                <a href="mailto:servifosas.nahuelbuta@gmail.com" className="text-petrol hover:text-amber transition-colors underline underline-offset-2">
-                  servifosas.nahuelbuta@gmail.com
+                <a href="mailto:contacto@servifosasnb.cl" className="text-petrol hover:text-amber transition-colors underline underline-offset-2">
+                  contacto@servifosasnb.cl
                 </a>
               </p>
               <p>
@@ -101,8 +101,8 @@ export default function PrivacidadPage() {
               </ul>
               <p className="mt-3">
                 Para ejercer estos derechos, contactar a:{" "}
-                <a href="mailto:servifosas.nahuelbuta@gmail.com" className="text-petrol hover:text-amber transition-colors underline underline-offset-2">
-                  servifosas.nahuelbuta@gmail.com
+                <a href="mailto:contacto@servifosasnb.cl" className="text-petrol hover:text-amber transition-colors underline underline-offset-2">
+                  contacto@servifosasnb.cl
                 </a>
               </p>
             </section>
